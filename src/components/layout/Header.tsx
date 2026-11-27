@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NAVIGATION_PAGES } from '@/data/siteContent';
 import { SUPPORTED_LANGUAGES, useLanguage } from '@/i18n/LanguageContext';
 import type { NavigateFn, PageId } from '@/types/navigation';
@@ -13,10 +13,33 @@ interface HeaderProps {
 export function Header({ currentPage, onNavigate }: HeaderProps) {
   const { lang, setLang, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const langButtonRef = useRef<HTMLButtonElement>(null);
+  const langDropdownRef = useRef<HTMLDivElement>(null);
+
+  const currentLanguage =
+    SUPPORTED_LANGUAGES.find((item) => item.code === lang) ?? SUPPORTED_LANGUAGES[0];
+
+  useEffect(() => {
+    if (!langOpen) return;
+
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        langDropdownRef.current &&
+        !langDropdownRef.current.contains(event.target as Node)
+      ) {
+        setLangOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [langOpen]);
 
   function handleNavigate(nextPage: PageId) {
     setMenuOpen(false);
+    setLangOpen(false);
     onNavigate(nextPage);
   }
 
@@ -24,9 +47,14 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     <header
       className="sticky top-0 z-20 border-b border-[#263D62]/10 bg-[#FAF6EC]/95 backdrop-blur-xl"
       onKeyDown={(event) => {
-        if (event.key === 'Escape' && menuOpen) {
-          setMenuOpen(false);
-          menuButtonRef.current?.focus();
+        if (event.key === 'Escape') {
+          if (langOpen) {
+            setLangOpen(false);
+            langButtonRef.current?.focus();
+          } else if (menuOpen) {
+            setMenuOpen(false);
+            menuButtonRef.current?.focus();
+          }
         }
       }}
     >
@@ -71,30 +99,69 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-3 md:gap-4">
-          <div
-            role="group"
-            aria-label={t.header.languageSwitcherLabel}
-            className="flex items-center rounded-full border border-[#c2c3aa] bg-[#FAF6EC] p-0.5"
-          >
-            {SUPPORTED_LANGUAGES.map((item) => {
-              const isSelected = lang === item.code;
-              return (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => setLang(item.code)}
-                  aria-pressed={isSelected}
-                  title={item.nativeName}
-                  className={`min-h-8 min-w-9 rounded-full px-2.5 text-xs font-semibold tracking-wide transition ${
-                    isSelected
-                      ? 'bg-[#263D62] text-white'
-                      : 'text-[#263D62]/80 hover:text-[#65734B]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+          <div ref={langDropdownRef} className="relative">
+            <button
+              ref={langButtonRef}
+              type="button"
+              aria-label={t.header.languageSwitcherLabel}
+              aria-haspopup="listbox"
+              aria-expanded={langOpen}
+              onClick={() => setLangOpen((open) => !open)}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#c2c3aa] bg-[#FAF6EC] px-3.5 text-xs font-semibold tracking-wider text-[#263D62] transition hover:border-[#65734B] hover:text-[#65734B]"
+            >
+              <span>{currentLanguage.label}</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  langOpen ? 'rotate-180' : ''
+                }`}
+              >
+                <path d="m4 6 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+
+            {langOpen && (
+              <div
+                role="listbox"
+                aria-label={t.header.languageSwitcherLabel}
+                className="absolute right-0 mt-2 w-36 overflow-hidden rounded-sm border border-[#c2c3aa] bg-[#FAF6EC] py-1 shadow-lg"
+              >
+                {SUPPORTED_LANGUAGES.map((item) => {
+                  const isSelected = lang === item.code;
+                  return (
+                    <button
+                      key={item.code}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => {
+                        setLang(item.code);
+                        setLangOpen(false);
+                      }}
+                      className={`flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs transition ${
+                        isSelected
+                          ? 'bg-[#eeeedd] font-semibold text-[#65734B]'
+                          : 'text-[#263D62] hover:bg-[#eeeedd]/70'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="w-5 font-semibold tracking-wider">{item.label}</span>
+                        <span className="text-[#263D62]/75">{item.nativeName}</span>
+                      </span>
+                      {isSelected && (
+                        <span aria-hidden="true" className="text-[#65734B]">
+                          ✓
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <button
