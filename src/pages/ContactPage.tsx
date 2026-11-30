@@ -138,7 +138,6 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
           <br />
           {t.contact.orgRegions}
         </p>
-        <p className="max-w-md text-sm leading-7">{t.contact.intro}</p>
 
         <div className="mt-9 max-w-md border-t border-[#c2c3aa] pt-7">
           <p className={eyebrowClass}>{t.contact.actionsEyebrow}</p>
