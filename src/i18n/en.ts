@@ -128,7 +128,7 @@ export const en: SiteDictionary = {
     visionTitleLine2: 'Many Possibilities.',
     visionLead: 'Lasting relationships begin with dialogue.',
     visionBody:
-      'Our mission is to foster lasting relationships through cultural exchange, culture, educational initiatives, and civil-society dialogue. We believe in soft power — in trust, mutual understanding, and personal connections as the basis of successful cooperation.',
+      'Our mission is to foster lasting relationships through cultural exchange, educational initiatives, and civil-society dialogue. We believe in soft power — in trust, mutual understanding, and personal connections as the basis of successful cooperation.',
     visionImageAlt:
       'Mountain landscape with a yurt in Kyrgyzstan symbolizing the Silk Road regions',
     principlesTitle: 'Our Principles.',
