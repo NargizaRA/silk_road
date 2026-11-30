@@ -128,7 +128,7 @@ export const de: SiteDictionary = {
     visionTitleLine2: 'Viele Möglichkeiten.',
     visionLead: 'Langfristige Beziehungen beginnen im Dialog.',
     visionBody:
-      'Unsere Mission: nachhaltige Beziehungen durch kulturellen Austausch, wirtschaftsnahe Programme, Bildungsinitiativen und zivilgesellschaftlichen Dialog fördern. Wir setzen auf Soft Power – auf Vertrauen, Verständnis und persönliche Verbindungen als Grundlage erfolgreicher Kooperation.',
+      'Unsere Mission: nachhaltige Beziehungen durch kulturellen Austausch, Kultur, Bildungsinitiativen und zivilgesellschaftlichen Dialog fördern. Wir setzen auf Soft Power – auf Vertrauen, Verständnis und persönliche Verbindungen als Grundlage erfolgreicher Kooperation.',
     visionImageAlt:
       'Berglandschaft mit Jurte in Kirgisistan als Symbol für die Regionen der Seidenstraße',
     principlesTitle: 'Unser Anspruch.',
