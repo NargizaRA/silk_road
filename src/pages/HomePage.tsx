@@ -82,23 +82,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </button>
         </div>
       </section>
-
-      <section className={sectionContainerClass}>
-        <p className={eyebrowClass}>{t.home.roadmapEyebrow}</p>
-        <h2 className={`${displayHeadingClass} mb-10 mt-4`}>{t.home.roadmapTitle}</h2>
-        <div className="grid gap-8 md:grid-cols-3">
-          {t.home.phases.map((phase) => (
-            <article key={phase.number} className="border-t border-[#c2c3aa] pt-5">
-              <p className={eyebrowClass}>
-                {t.home.phasePrefix} {phase.number} · {phase.timeframe}
-              </p>
-              <h3 className="my-4 font-serif text-3xl">{phase.title}</h3>
-              <p className="text-sm leading-7">{phase.text}</p>
-            </article>
-          ))}
-        </div>
-        <p className="mt-7 text-sm">{t.home.roadmapFootnote}</p>
-      </section>
     </>
   );
 }
