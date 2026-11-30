@@ -70,7 +70,7 @@ export default function App() {
             {page !== 'contact' && <PageHero page={page} onNavigate={navigate} />}
             <section className={`${sectionContainerClass} min-h-96`}>
               {page === 'about' && <AboutPage />}
-              {page === 'programs' && <ProgramsPage onNavigate={navigate} />}
+              {page === 'programs' && <ProgramsPage />}
               {page === 'events' && <EventsPage onNavigate={navigate} />}
               {page === 'network' && <NetworkPage />}
               {page === 'contact' && <ContactPage initialTopic={inquiryTopic} />}
