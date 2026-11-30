@@ -1,5 +1,4 @@
 import { useLanguage } from '@/i18n/LanguageContext';
-import { NumberedGrid } from '@/components/ui/NumberedGrid';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { displayHeadingClass, eyebrowClass } from '@/components/ui/styles';
 
@@ -7,27 +6,22 @@ export function AboutPage() {
   const { t } = useLanguage();
 
   return (
-    <>
-      <div className="grid gap-12 md:grid-cols-2">
-        <div>
-          <p className={eyebrowClass}>{t.about.visionEyebrow}</p>
-          <h2 className={`${displayHeadingClass} my-5`}>
-            {t.about.visionTitleLine1}
-            <br />
-            {t.about.visionTitleLine2}
-          </h2>
-          <p className="text-base leading-8">{t.about.visionLead}</p>
-          <p className="mt-5 text-sm leading-7">{t.about.visionBody}</p>
-        </div>
-        <ResponsiveImage
-          src="/images/kyrgyz-landscape.png"
-          alt={t.about.visionImageAlt}
-          className="h-96 w-full object-cover"
-        />
+    <div className="grid gap-12 md:grid-cols-2">
+      <div>
+        <p className={eyebrowClass}>{t.about.visionEyebrow}</p>
+        <h2 className={`${displayHeadingClass} my-5`}>
+          {t.about.visionTitleLine1}
+          <br />
+          {t.about.visionTitleLine2}
+        </h2>
+        <p className="text-base leading-8">{t.about.visionLead}</p>
+        <p className="mt-5 text-sm leading-7">{t.about.visionBody}</p>
       </div>
-
-      <h2 className={`${displayHeadingClass} mb-9 mt-20`}>{t.about.principlesTitle}</h2>
-      <NumberedGrid items={t.about.principles} />
-    </>
+      <ResponsiveImage
+        src="/images/kyrgyz-landscape.png"
+        alt={t.about.visionImageAlt}
+        className="h-96 w-full object-cover"
+      />
+    </div>
   );
 }
