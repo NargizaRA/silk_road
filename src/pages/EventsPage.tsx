@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { EVENT_CATEGORY_IDS } from '@/data/siteContent';
 import { useLanguage } from '@/i18n/LanguageContext';
-import type { EventCategoryId, NavigateFn } from '@/types/navigation';
+import type { NavigateFn } from '@/types/navigation';
 import { EventFormatGrid } from '@/components/sections/EventFormatGrid';
 import { displayHeadingClass, eyebrowClass } from '@/components/ui/styles';
 
@@ -12,7 +11,6 @@ interface EventsPageProps {
 export function EventsPage({ onNavigate }: EventsPageProps) {
   const { t } = useLanguage();
   const [showArchive, setShowArchive] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<EventCategoryId>('all');
 
   return (
     <>
@@ -50,25 +48,8 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
         </div>
       ) : (
         <>
-          <p className="mb-7 max-w-2xl text-sm leading-7">{t.events.plannedDisclaimer}</p>
-          <div className="mb-9 flex flex-wrap gap-3">
-            {EVENT_CATEGORY_IDS.map((categoryId) => (
-              <button
-                key={categoryId}
-                type="button"
-                aria-pressed={selectedCategory === categoryId}
-                onClick={() => setSelectedCategory(categoryId)}
-                className={`min-h-11 border px-5 text-sm transition ${
-                  selectedCategory === categoryId
-                    ? 'border-[#65734B] bg-[#65734B] text-white'
-                    : 'border-[#c2c3aa] hover:border-[#65734B]'
-                }`}
-              >
-                {t.events.categories[categoryId]}
-              </button>
-            ))}
-          </div>
-          <EventFormatGrid filter={selectedCategory} onNavigate={onNavigate} />
+          <p className="mb-9 max-w-2xl text-sm leading-7">{t.events.plannedDisclaimer}</p>
+          <EventFormatGrid onNavigate={onNavigate} />
         </>
       )}
     </>

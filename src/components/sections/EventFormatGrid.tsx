@@ -1,25 +1,17 @@
 import { useLanguage } from '@/i18n/LanguageContext';
-import type { EventCategoryId, NavigateFn } from '@/types/navigation';
+import type { NavigateFn } from '@/types/navigation';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { eyebrowClass } from '@/components/ui/styles';
 
 interface EventFormatGridProps {
   preview?: boolean;
-  filter?: EventCategoryId;
   onNavigate: NavigateFn;
 }
 
-export function EventFormatGrid({
-  preview = false,
-  filter = 'all',
-  onNavigate,
-}: EventFormatGridProps) {
+export function EventFormatGrid({ preview = false, onNavigate }: EventFormatGridProps) {
   const { t } = useLanguage();
-  const sourceFormats = preview ? t.events.formats.slice(0, 3) : t.events.formats;
-  const visibleFormats = sourceFormats.filter(
-    (format) => preview || filter === 'all' || format.category === filter,
-  );
+  const visibleFormats = preview ? t.events.formats.slice(0, 3) : t.events.formats;
 
   return (
     <div className={`grid gap-10 md:gap-7 ${preview ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
