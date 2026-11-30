@@ -127,8 +127,7 @@ export const de: SiteDictionary = {
     visionEyebrow: 'Vision & Mission',
     visionTitleLine1: 'Eine Plattform.',
     visionTitleLine2: 'Viele Möglichkeiten.',
-    visionLead:
-      'Unsere Vision ist es, eine führende Plattform für die Vernetzung zwischen Deutschland, Zentralasien und den erweiterten Seidenstraßenregionen zu werden.',
+    visionLead: 'Langfristige Beziehungen beginnen im Dialog.',
     visionBody:
       'Unsere Mission: nachhaltige Beziehungen durch kulturellen Austausch, wirtschaftsnahe Programme, Bildungsinitiativen und zivilgesellschaftlichen Dialog fördern. Wir setzen auf Soft Power – auf Vertrauen, Verständnis und persönliche Verbindungen als Grundlage erfolgreicher Kooperation.',
     visionImageAlt:

@@ -127,8 +127,7 @@ export const en: SiteDictionary = {
     visionEyebrow: 'Vision & Mission',
     visionTitleLine1: 'One Platform.',
     visionTitleLine2: 'Many Possibilities.',
-    visionLead:
-      'Our vision is to become a leading platform connecting Germany, Central Asia, and the broader Silk Road regions.',
+    visionLead: 'Lasting relationships begin with dialogue.',
     visionBody:
       'Our mission is to foster lasting relationships through cultural exchange, business-oriented programs, educational initiatives, and civil-society dialogue. We believe in soft power — in trust, mutual understanding, and personal connections as the basis of successful cooperation.',
     visionImageAlt:
