@@ -101,12 +101,7 @@ export function DonationTransferCard({ amountEur, reference }: DonationTransferC
           </span>
         </div>
       </div>
-
-      {DONATION_CONFIG.isPlaceholder && (
-        <p className="mt-4 border-t border-[#c2c3aa]/70 pt-3 text-[11px] leading-5 text-[#263D62]/75">
-          {t.contact.bankPlaceholderNotice}
-        </p>
-      )}
     </div>
   );
 }
+
