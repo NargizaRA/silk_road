@@ -99,8 +99,7 @@ export const de: SiteDictionary = {
   subpageHeaders: {
     about: {
       title: 'Brücken bauen. Beziehungen stärken.',
-      subtitle:
-        'Silk Road Connect Too e.V. versteht sich als strategischer Brückenbauer zwischen Wirtschaft, Politik und Gesellschaft.',
+      subtitle: 'Langfristige Beziehungen beginnen im Dialog.',
     },
     programs: {
       title: 'Kulturelle Zugänge. Gemeinsame Chancen.',

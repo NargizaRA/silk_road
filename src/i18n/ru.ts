@@ -99,8 +99,7 @@ export const ru: SiteDictionary = {
   subpageHeaders: {
     about: {
       title: 'Строим мосты. Укрепляем связи.',
-      subtitle:
-        'Silk Road Connect Too e.V. выступает стратегическим связующим звеном между экономикой, политикой и обществом.',
+      subtitle: 'Долгосрочные отношения начинаются с диалога.',
     },
     programs: {
       title: 'Культурные мосты. Общие возможности.',

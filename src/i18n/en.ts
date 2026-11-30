@@ -99,8 +99,7 @@ export const en: SiteDictionary = {
   subpageHeaders: {
     about: {
       title: 'Building bridges. Strengthening ties.',
-      subtitle:
-        'Silk Road Connect Too e.V. serves as a strategic bridge-builder between business, politics, and society.',
+      subtitle: 'Lasting relationships begin with dialogue.',
     },
     programs: {
       title: 'Cultural access. Shared opportunities.',

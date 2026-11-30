@@ -14,8 +14,7 @@ export function AboutPage() {
           <br />
           {t.about.visionTitleLine2}
         </h2>
-        <p className="text-base leading-8">{t.about.visionLead}</p>
-        <p className="mt-5 text-sm leading-7">{t.about.visionBody}</p>
+        <p className="text-sm leading-7">{t.about.visionBody}</p>
       </div>
       <ResponsiveImage
         src="/images/kyrgyz-landscape.png"
