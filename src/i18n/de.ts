@@ -353,9 +353,12 @@ export const de: SiteDictionary = {
     donateButtonLabel: 'Spenden',
     donateButtonSublabel: 'Projekte & Austausch fördern',
     generalModeLabel: 'Allgemeine Anfrage',
-    messageTabLabel: 'Nachricht',
+    messageTabLabel: 'Nachricht schreiben',
+    messageButtonSublabel: 'Fragen, Kooperationen & Austausch',
+    receiptEmailNote:
+      'Nach Zahlungseingang mit dem obigen Verwendungszweck senden wir Ihre offizielle Spendenquittung per E-Mail.',
     previewNotice:
-      'Vorschauhinweis: Dieses Formular speichert Angaben nur lokal in Ihrem Browser. Es versendet keine Nachricht und schließt keine Mitgliedschaft ab.',
+      'Vorschau: Angaben werden nur lokal im Browser gespeichert und nicht versendet.',
     formTitle: 'Nachricht schreiben',
     memberFormTitle: 'Mitgliedschaft anfragen',
     memberFormInfo:

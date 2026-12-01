@@ -352,9 +352,12 @@ export const en: SiteDictionary = {
     donateButtonLabel: 'Donate',
     donateButtonSublabel: 'Support projects & exchange',
     generalModeLabel: 'General Inquiry',
-    messageTabLabel: 'Message',
+    messageTabLabel: 'Write a Message',
+    messageButtonSublabel: 'Questions, partnerships & exchange',
+    receiptEmailNote:
+      'Once your transfer arrives with the reference above, we will email your official donation receipt.',
     previewNotice:
-      'Preview notice: This form stores your input locally in your browser only. No message is transmitted and no membership is concluded.',
+      'Preview: Entries are stored locally in your browser only and are not transmitted.',
     formTitle: 'Write a Message',
     memberFormTitle: 'Request Membership',
     memberFormInfo:

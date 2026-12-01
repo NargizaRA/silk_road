@@ -124,6 +124,8 @@ export interface SiteDictionary {
     donateButtonSublabel: string;
     generalModeLabel: string;
     messageTabLabel: string;
+    messageButtonSublabel: string;
+    receiptEmailNote: string;
     previewNotice: string;
     formTitle: string;
     memberFormTitle: string;
