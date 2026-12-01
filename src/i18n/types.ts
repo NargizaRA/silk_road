@@ -123,6 +123,7 @@ export interface SiteDictionary {
     donateButtonLabel: string;
     donateButtonSublabel: string;
     generalModeLabel: string;
+    messageTabLabel: string;
     previewNotice: string;
     formTitle: string;
     memberFormTitle: string;

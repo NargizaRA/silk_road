@@ -228,18 +228,41 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
       </div>
 
       <form ref={formRef} onSubmit={handleSubmit} className="min-w-0 bg-[#eeeedd] p-6 md:p-9">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-serif text-3xl">{currentFormTitle}</h2>
-          {mode !== 'general' && (
-            <button
-              type="button"
-              onClick={() => selectMode('general')}
-              className="text-xs font-medium text-[#65734B] underline underline-offset-4 transition hover:text-[#263D62]"
-            >
-              {t.contact.generalModeLabel}
-            </button>
-          )}
+        <div
+          role="tablist"
+          aria-label={t.contact.actionsEyebrow}
+          className="mb-6 grid grid-cols-3 border border-[#c2c3aa] bg-[#FAF6EC] p-1"
+        >
+          {(
+            [
+              ['general', t.contact.messageTabLabel],
+              ['member', t.contact.memberButtonLabel],
+              ['donate', t.contact.donateButtonLabel],
+            ] as const
+          ).map(([tabMode, label]) => {
+            const isSelected = mode === tabMode;
+            return (
+              <button
+                key={tabMode}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => selectMode(tabMode)}
+                className={`min-h-10 px-2 py-2 text-xs font-semibold transition ${
+                  isSelected
+                    ? tabMode === 'donate'
+                      ? 'bg-[#263D62] text-white'
+                      : 'bg-[#65734B] text-white'
+                    : 'text-[#263D62] hover:bg-[#eeeedd]'
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
+
+        <h2 className="mb-6 font-serif text-3xl">{currentFormTitle}</h2>
 
         {mode !== 'general' && !submitted && (
           <div className="mb-6 border-l-2 border-[#65734B] bg-[#FAF6EC] px-4 py-3.5 text-sm leading-6">

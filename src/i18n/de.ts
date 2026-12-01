@@ -345,9 +345,10 @@ export const de: SiteDictionary = {
     donateButtonLabel: 'Spenden',
     donateButtonSublabel: 'Projekte & Austausch fördern',
     generalModeLabel: 'Allgemeine Anfrage',
+    messageTabLabel: 'Nachricht',
     previewNotice:
       'Vorschauhinweis: Dieses Formular speichert Angaben nur lokal in Ihrem Browser. Es versendet keine Nachricht und schließt keine Mitgliedschaft ab.',
-    formTitle: 'Ihr Anliegen',
+    formTitle: 'Nachricht schreiben',
     memberFormTitle: 'Mitgliedschaft anfragen',
     memberFormInfo:
       'Ob als Privatperson, Fördermitglied oder Unternehmen — teilen Sie uns mit, wie Sie Silk Road Connect Too e.V. begleiten möchten. Wir melden uns mit allen Details zu Beiträgen und Aufnahme.',

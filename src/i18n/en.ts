@@ -345,9 +345,10 @@ export const en: SiteDictionary = {
     donateButtonLabel: 'Donate',
     donateButtonSublabel: 'Support projects & exchange',
     generalModeLabel: 'General Inquiry',
+    messageTabLabel: 'Message',
     previewNotice:
       'Preview notice: This form stores your input locally in your browser only. No message is transmitted and no membership is concluded.',
-    formTitle: 'Your Message',
+    formTitle: 'Write a Message',
     memberFormTitle: 'Request Membership',
     memberFormInfo:
       'Whether as an individual, supporting member, or organization — let us know how you would like to participate in Silk Road Connect Too e.V. We will follow up with membership details.',
