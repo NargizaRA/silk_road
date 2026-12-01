@@ -130,7 +130,7 @@ export const de: SiteDictionary = {
     visionBody:
       'Unsere Mission: nachhaltige Beziehungen durch kulturellen Austausch, Bildungsinitiativen und zivilgesellschaftlichen Dialog fördern. Wir setzen auf Soft Power – auf Vertrauen, Verständnis und persönliche Verbindungen als Grundlage erfolgreicher Kooperation.',
     visionImageAlt:
-      'Berglandschaft mit Jurte in Kirgisistan als Symbol für die Regionen der Seidenstraße',
+      'Kulturelle Veranstaltung mit Live-Geigenmusik und Kunstausstellung vor Publikum',
     principlesTitle: 'Unser Anspruch.',
     principles: [
       {

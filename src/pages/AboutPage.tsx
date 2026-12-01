@@ -6,7 +6,7 @@ export function AboutPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="grid gap-12 md:grid-cols-2">
+    <div className="grid items-center gap-12 md:grid-cols-2">
       <div>
         <p className={eyebrowClass}>{t.about.visionEyebrow}</p>
         <h2 className={`${displayHeadingClass} my-5`}>
@@ -17,9 +17,9 @@ export function AboutPage() {
         <p className="text-sm leading-7">{t.about.visionBody}</p>
       </div>
       <ResponsiveImage
-        src="/images/kyrgyz-landscape.png"
+        src="/images/about-platform.jpg"
         alt={t.about.visionImageAlt}
-        className="h-96 w-full object-cover"
+        className="h-[440px] w-full object-cover object-[center_42%] md:h-[520px]"
       />
     </div>
   );
