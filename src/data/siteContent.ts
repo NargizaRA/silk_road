@@ -39,3 +39,21 @@ export const SLUG_TO_PAGE: Record<string, PageId> = {
   kontakt: 'contact',
   contact: 'contact',
 };
+
+export const SOCIAL_LINKS = [
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    href: 'https://www.facebook.com',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    href: 'https://www.instagram.com',
+  },
+] as const;

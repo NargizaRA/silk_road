@@ -1,11 +1,44 @@
 import { useState } from 'react';
-import { NAVIGATION_PAGES } from '@/data/siteContent';
+import { NAVIGATION_PAGES, SOCIAL_LINKS } from '@/data/siteContent';
 import { useLanguage } from '@/i18n/LanguageContext';
 import type { LegalSectionId, NavigateFn } from '@/types/navigation';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 
 interface FooterProps {
   onNavigate: NavigateFn;
+}
+
+function SocialIcon({ id }: { id: (typeof SOCIAL_LINKS)[number]['id'] }) {
+  if (id === 'linkedin') {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+      </svg>
+    );
+  }
+
+  if (id === 'facebook') {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      className="h-4 w-4"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
 }
 
 export function Footer({ onNavigate }: FooterProps) {
@@ -69,11 +102,25 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <h3 className="mb-3 text-sm font-semibold">{t.footer.stayConnectedHeading}</h3>
-            <p className="text-sm leading-7">{t.footer.stayConnectedBody}</p>
+            <div className="mt-4 flex items-center gap-3">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c2c3aa] text-[#263D62] transition hover:border-[#65734B] hover:bg-[#65734B] hover:text-white"
+                >
+                  <SocialIcon id={social.id} />
+                </a>
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => onNavigate('contact', t.footer.exchangeTopic)}
-              className="mt-2 min-h-11 text-sm font-medium text-[#65734B] transition hover:underline"
+              className="mt-4 min-h-11 text-sm font-medium text-[#65734B] transition hover:underline"
             >
               {t.footer.exchangeCta}
             </button>
