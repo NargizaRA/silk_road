@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { PAGE_SLUGS, SLUG_TO_PAGE } from '@/data/siteContent';
 import { useLanguage } from '@/i18n/LanguageContext';
 import type { PageId } from '@/types/navigation';
@@ -15,19 +15,31 @@ import { EventsPage } from '@/pages/EventsPage';
 import { NetworkPage } from '@/pages/NetworkPage';
 import { ContactPage } from '@/pages/ContactPage';
 
+const AdminPage = lazy(() => import('@/pages/AdminPage'));
+
+function getHashSlug(): string {
+  return window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+}
+
 function getPageFromHash(): PageId {
-  const slug = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
-  return SLUG_TO_PAGE[slug] ?? 'home';
+  return SLUG_TO_PAGE[getHashSlug()] ?? 'home';
 }
 
 export default function App() {
   const { t } = useLanguage();
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => getHashSlug() === 'admin');
   const [page, setPage] = useState<PageId>(() => getPageFromHash());
   const [inquiryTopic, setInquiryTopic] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     function handleHashChange() {
-      setPage(getPageFromHash());
+      const slug = getHashSlug();
+      if (slug === 'admin') {
+        setIsAdminRoute(true);
+      } else {
+        setIsAdminRoute(false);
+        setPage(SLUG_TO_PAGE[slug] ?? 'home');
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -40,11 +52,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isAdminRoute) {
+      document.title = `Admin — ${t.meta.siteTitle}`;
+      return;
+    }
     document.title =
       page === 'home' ? t.meta.homeTitle : `${t.nav[page]} — ${t.meta.siteTitle}`;
-  }, [page, t]);
+  }, [isAdminRoute, page, t]);
 
   const navigate = useCallback((nextPage: PageId, topic?: string) => {
+    setIsAdminRoute(false);
     setPage(nextPage);
     setInquiryTopic(topic);
 
@@ -56,6 +73,20 @@ export default function App() {
 
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
+
+  if (isAdminRoute) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FAF6EC] text-sm text-[#263D62]">
+            Admin-Panel wird geladen…
+          </div>
+        }
+      >
+        <AdminPage onExit={() => navigate('home')} />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#FAF6EC] font-sans text-[#263D62] selection:bg-[#d5d9bc]">

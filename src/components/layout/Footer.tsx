@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { NAVIGATION_PAGES, SOCIAL_LINKS } from '@/data/siteContent';
+import { NAVIGATION_PAGES } from '@/data/siteContent';
+import { useCms } from '@/context/CmsContext';
 import { useLanguage } from '@/i18n/LanguageContext';
+import type { SocialLinkItem } from '@/types/cms';
 import type { LegalSectionId, NavigateFn } from '@/types/navigation';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 
@@ -8,7 +10,7 @@ interface FooterProps {
   onNavigate: NavigateFn;
 }
 
-function SocialIcon({ id }: { id: (typeof SOCIAL_LINKS)[number]['id'] }) {
+function SocialIcon({ id }: { id: SocialLinkItem['id'] }) {
   if (id === 'linkedin') {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
@@ -43,6 +45,7 @@ function SocialIcon({ id }: { id: (typeof SOCIAL_LINKS)[number]['id'] }) {
 
 export function Footer({ onNavigate }: FooterProps) {
   const { t } = useLanguage();
+  const { content } = useCms();
   const [legal, setLegal] = useState<LegalSectionId>('');
 
   return (
@@ -103,7 +106,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <div>
             <h3 className="mb-3 text-sm font-semibold">{t.footer.stayConnectedHeading}</h3>
             <div className="mt-4 flex items-center gap-3">
-              {SOCIAL_LINKS.map((social) => (
+              {content.socialLinks.map((social) => (
                 <a
                   key={social.id}
                   href={social.href}

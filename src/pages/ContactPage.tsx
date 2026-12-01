@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { DONATION_CONFIG } from '@/data/donationConfig';
+import { useCms } from '@/context/CmsContext';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { DonationTransferCard } from '@/components/sections/DonationTransferCard';
@@ -10,6 +10,7 @@ import {
   primaryButtonClass,
 } from '@/components/ui/styles';
 import { generateDonationReference, openSimplifiedReceiptPrintView } from '@/utils/donation';
+import { appendStoredInquiry } from '@/utils/inquiries';
 
 interface ContactPageProps {
   initialTopic?: string;
@@ -18,11 +19,12 @@ interface ContactPageProps {
 type ContactMode = 'general' | 'member' | 'donate';
 type MemberTypeKey = 'individual' | 'supporter' | 'corporate';
 
-const STORAGE_KEY = 'silk-road-connect-inquiry';
 const DONATION_PRESETS = ['25', '50', '100'] as const;
 
 export function ContactPage({ initialTopic }: ContactPageProps) {
   const { lang, t } = useLanguage();
+  const { content } = useCms();
+  const donationConfig = content.donationConfig;
   const formRef = useRef<HTMLFormElement>(null);
   const [mode, setMode] = useState<ContactMode>('general');
   const [topic, setTopic] = useState(initialTopic || t.contact.defaultTopic);
@@ -66,7 +68,7 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
       : null;
 
   const isAboveSimplifiedLimit =
-    numericAmount !== null && numericAmount > DONATION_CONFIG.simplifiedReceiptLimitEur;
+    numericAmount !== null && numericAmount > donationConfig.simplifiedReceiptLimitEur;
   const requiresOfficialReceipt = mode === 'donate' && (isAboveSimplifiedLimit || wantsReceipt);
 
   const activeTransferReference = requiresOfficialReceipt
@@ -129,26 +131,27 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = Object.fromEntries(new FormData(event.currentTarget));
-    const payload = {
-      ...formData,
+    const ok = appendStoredInquiry({
       mode,
+      name: String(formData.name ?? ''),
+      email: String(formData.email ?? ''),
+      organization: formData.organization ? String(formData.organization) : undefined,
+      topic: formData.topic ? String(formData.topic) : topic,
+      message: formData.message ? String(formData.message) : undefined,
       ...(mode === 'member' ? { membershipType: t.contact.memberTypes[memberType] } : {}),
       ...(mode === 'donate'
         ? {
             donationAmountEur: numericAmount ?? 'custom',
             donationReference: activeTransferReference,
             requiresOfficialReceipt,
+            street: formData.street ? String(formData.street) : undefined,
+            postalCode: formData.postalCode ? String(formData.postalCode) : undefined,
+            city: formData.city ? String(formData.city) : undefined,
           }
         : {}),
       createdAt: new Date().toISOString(),
-    };
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      setSavedLocally(true);
-    } catch {
-      setSavedLocally(false);
-    }
+    });
+    setSavedLocally(ok);
     setSubmitted(true);
   }
 
@@ -347,10 +350,14 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
                   <div className="space-y-3 border-t border-[#c2c3aa] pt-4">
                     <button
                       type="button"
-                      onClick={() => openSimplifiedReceiptPrintView(lang, numericAmount)}
+                      onClick={() =>
+                        openSimplifiedReceiptPrintView(lang, numericAmount, donationConfig)
+                      }
                       className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#65734B] underline underline-offset-4 transition hover:text-[#263D62]"
                     >
-                      <span>{t.contact.simplifiedReceiptCta} (≤ 300 €)</span>
+                      <span>
+                        {t.contact.simplifiedReceiptCta} (≤ {donationConfig.simplifiedReceiptLimitEur} €)
+                      </span>
                       <ArrowIcon className="text-sm" />
                     </button>
 

@@ -1,13 +1,9 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { Language } from '@/types/navigation';
+import { useCms } from '@/context/CmsContext';
 import type { SiteDictionary } from '@/i18n/types';
-import { de } from '@/i18n/de';
-import { en } from '@/i18n/en';
-import { ru } from '@/i18n/ru';
+import type { Language } from '@/types/navigation';
 
 const STORAGE_KEY = 'silk-road-language';
-
-const DICTIONARIES: Record<Language, SiteDictionary> = { de, en, ru };
 
 export const SUPPORTED_LANGUAGES: { code: Language; label: string; nativeName: string }[] = [
   { code: 'de', label: 'DE', nativeName: 'Deutsch' },
@@ -36,6 +32,7 @@ function getInitialLanguage(): Language {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
+  const { content } = useCms();
   const [lang, setLangState] = useState<Language>(getInitialLanguage);
 
   function setLang(next: Language) {
@@ -52,7 +49,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t: DICTIONARIES[lang] }}>
+    <LanguageContext.Provider value={{ lang, setLang, t: content.translations[lang] }}>
       {children}
     </LanguageContext.Provider>
   );
@@ -65,4 +62,3 @@ export function useLanguage(): LanguageContextValue {
   }
   return ctx;
 }
-

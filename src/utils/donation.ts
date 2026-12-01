@@ -1,5 +1,6 @@
 import QRCode from 'qrcode';
 import { DONATION_CONFIG } from '@/data/donationConfig';
+import type { DonationSettings } from '@/types/cms';
 import type { Language } from '@/types/navigation';
 
 /**
@@ -17,9 +18,11 @@ export function generateDonationReference(): string {
 export function buildEpcQrPayload(options: {
   amountEur: number | null;
   reference: string;
+  config?: DonationSettings;
 }): string {
-  const cleanIban = DONATION_CONFIG.iban.replace(/\s+/g, '');
-  const cleanBic = DONATION_CONFIG.bic.replace(/\s+/g, '');
+  const cfg = options.config ?? DONATION_CONFIG;
+  const cleanIban = cfg.iban.replace(/\s+/g, '');
+  const cleanBic = cfg.bic.replace(/\s+/g, '');
   const amountLine =
     options.amountEur && options.amountEur > 0 ? `EUR${options.amountEur.toFixed(2)}` : '';
 
@@ -29,7 +32,7 @@ export function buildEpcQrPayload(options: {
     '1',
     'SCT',
     cleanBic,
-    DONATION_CONFIG.recipient.slice(0, 70),
+    cfg.recipient.slice(0, 70),
     cleanIban,
     amountLine,
     'CHAR',
@@ -46,6 +49,7 @@ export function buildEpcQrPayload(options: {
 export async function generateGiroCodeSvg(options: {
   amountEur: number | null;
   reference: string;
+  config?: DonationSettings;
 }): Promise<string> {
   const payload = buildEpcQrPayload(options);
   return QRCode.toString(payload, {
@@ -71,7 +75,11 @@ function escapeHtml(value: string): string {
  * Opens a clean, printable "Vereinfachter Spendennachweis (bis 300 €)" document (§ 50 Abs. 4 EStDV)
  * so the donor can print or save it as PDF locally with zero external services.
  */
-export function openSimplifiedReceiptPrintView(lang: Language, amountEur: number | null): void {
+export function openSimplifiedReceiptPrintView(
+  lang: Language,
+  amountEur: number | null,
+  config: DonationSettings = DONATION_CONFIG,
+): void {
   const win = window.open('', '_blank', 'noopener,noreferrer,width=820,height=920');
   if (!win) return;
 
@@ -79,20 +87,19 @@ export function openSimplifiedReceiptPrintView(lang: Language, amountEur: number
     lang === 'de' ? 'de-DE' : lang === 'ru' ? 'ru-RU' : 'en-GB',
   );
   const taxNotice =
-    lang === 'de'
-      ? DONATION_CONFIG.taxNoticeDe
-      : lang === 'ru'
-        ? DONATION_CONFIG.taxNoticeRu
-        : DONATION_CONFIG.taxNoticeEn;
+    lang === 'de' ? config.taxNoticeDe : lang === 'ru' ? config.taxNoticeRu : config.taxNoticeEn;
 
+  const limitStr = `${config.simplifiedReceiptLimitEur.toFixed(2).replace('.', ',')} EUR`;
   const amountText =
-    amountEur && amountEur > 0 ? `${amountEur.toFixed(2).replace('.', ',')} EUR` : 'bis 300,00 EUR';
+    amountEur && amountEur > 0
+      ? `${amountEur.toFixed(2).replace('.', ',')} EUR`
+      : `bis ${limitStr}`;
 
   const html = `<!doctype html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <title>Vereinfachter Spendennachweis — ${escapeHtml(DONATION_CONFIG.recipient)}</title>
+  <title>Vereinfachter Spendennachweis — ${escapeHtml(config.recipient)}</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -180,19 +187,19 @@ export function openSimplifiedReceiptPrintView(lang: Language, amountEur: number
 </head>
 <body>
   <div class="sheet">
-    <p class="eyebrow">${escapeHtml(DONATION_CONFIG.recipient)}</p>
+    <p class="eyebrow">${escapeHtml(config.recipient)}</p>
     <h1>Vereinfachter Spendennachweis</h1>
-    <p class="subtitle">Nachweis für Zuwendungen bis 300,00 EUR gemäß § 50 Abs. 4 Satz 1 Nr. 2 EStDV</p>
+    <p class="subtitle">Nachweis für Zuwendungen bis ${escapeHtml(limitStr)} gemäß § 50 Abs. 4 Satz 1 Nr. 2 EStDV</p>
 
     <p style="font-size:14px;">
-      Für Spenden bis einschließlich <strong>300,00 EUR</strong> genügt gegenüber dem Finanzamt der vereinfachte Zuwendungsnachweis.
+      Für Spenden bis einschließlich <strong>${escapeHtml(limitStr)}</strong> genügt gegenüber dem Finanzamt der vereinfachte Zuwendungsnachweis.
       Bitte reichen Sie diesen Beleg gemeinsam mit Ihrem Kontoauszug (Buchungsbestätigung der Bank) bei Ihrer Steuererklärung ein.
     </p>
 
     <table>
-      <tr><td>Empfänger</td><td>${escapeHtml(DONATION_CONFIG.recipient)}</td></tr>
-      <tr><td>IBAN</td><td>${escapeHtml(DONATION_CONFIG.iban)}</td></tr>
-      <tr><td>BIC</td><td>${escapeHtml(DONATION_CONFIG.bic)}</td></tr>
+      <tr><td>Empfänger</td><td>${escapeHtml(config.recipient)}</td></tr>
+      <tr><td>IBAN</td><td>${escapeHtml(config.iban)}</td></tr>
+      <tr><td>BIC</td><td>${escapeHtml(config.bic)}</td></tr>
       <tr><td>Spendenbetrag (Richtwert)</td><td>${escapeHtml(amountText)}</td></tr>
       <tr><td>Ausstellungsdatum Beleg</td><td>${escapeHtml(today)}</td></tr>
     </table>
@@ -204,7 +211,6 @@ export function openSimplifiedReceiptPrintView(lang: Language, amountEur: number
 
     <p class="note">
       Dieser vereinfachte Nachweis ist ausschließlich in Verbindung mit dem entsprechenden Zahlungsbeleg (Kontoauszug oder PC-Ausdruck beim Online-Banking) gültig.
-      ${DONATION_CONFIG.isPlaceholder ? '<br /><strong>Vorschauhinweis:</strong> Dies ist eine Vorlage — verbindliche Bank- und Finanzamtsdaten werden vor Veröffentlichung ergänzt.' : ''}
     </p>
 
     <div class="actions">

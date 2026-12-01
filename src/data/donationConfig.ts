@@ -12,3 +12,4 @@ export const DONATION_CONFIG = {
   taxNoticeRu:
     'Данные о статусе благотворительной организации (Freistellungsbescheid / § 60a AO) будут добавлены после подтверждения Finanzamt.',
 } as const;
+

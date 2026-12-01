@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DONATION_CONFIG } from '@/data/donationConfig';
+import { useCms } from '@/context/CmsContext';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { generateGiroCodeSvg } from '@/utils/donation';
 
@@ -10,12 +10,14 @@ interface DonationTransferCardProps {
 
 export function DonationTransferCard({ amountEur, reference }: DonationTransferCardProps) {
   const { t } = useLanguage();
+  const { content } = useCms();
+  const bank = content.donationConfig;
   const [qrSvg, setQrSvg] = useState<string>('');
   const [copiedField, setCopiedField] = useState<string>('');
 
   useEffect(() => {
     let active = true;
-    generateGiroCodeSvg({ amountEur, reference })
+    generateGiroCodeSvg({ amountEur, reference, config: bank })
       .then((svg) => {
         if (active) setQrSvg(svg);
       })
@@ -25,7 +27,7 @@ export function DonationTransferCard({ amountEur, reference }: DonationTransferC
     return () => {
       active = false;
     };
-  }, [amountEur, reference]);
+  }, [amountEur, reference, bank]);
 
   async function copyValue(field: string, value: string) {
     try {
@@ -49,18 +51,16 @@ export function DonationTransferCard({ amountEur, reference }: DonationTransferC
 
           <div>
             <span className="block text-[#263D62]/65">{t.contact.transferRecipientLabel}</span>
-            <span className="font-semibold text-[#263D62]">{DONATION_CONFIG.recipient}</span>
+            <span className="font-semibold text-[#263D62]">{bank.recipient}</span>
           </div>
 
           <div>
             <span className="block text-[#263D62]/65">IBAN</span>
             <div className="mt-0.5 flex flex-wrap items-center gap-2">
-              <code className="font-mono text-xs font-semibold text-[#263D62]">
-                {DONATION_CONFIG.iban}
-              </code>
+              <code className="font-mono text-xs font-semibold text-[#263D62]">{bank.iban}</code>
               <button
                 type="button"
-                onClick={() => copyValue('iban', DONATION_CONFIG.iban.replace(/\s+/g, ''))}
+                onClick={() => copyValue('iban', bank.iban.replace(/\s+/g, ''))}
                 className="border border-[#c2c3aa] px-2 py-0.5 text-[11px] font-medium text-[#65734B] transition hover:border-[#65734B] hover:bg-[#65734B] hover:text-white"
               >
                 {copiedField === 'iban' ? t.contact.copiedLabel : t.contact.copyLabel}
@@ -70,9 +70,7 @@ export function DonationTransferCard({ amountEur, reference }: DonationTransferC
 
           <div>
             <span className="block text-[#263D62]/65">BIC</span>
-            <code className="font-mono text-xs font-medium text-[#263D62]">
-              {DONATION_CONFIG.bic}
-            </code>
+            <code className="font-mono text-xs font-medium text-[#263D62]">{bank.bic}</code>
           </div>
 
           <div>
@@ -104,4 +102,3 @@ export function DonationTransferCard({ amountEur, reference }: DonationTransferC
     </div>
   );
 }
-
