@@ -1,4 +1,5 @@
-import type { EventCategoryId, PageId, SubPageId } from '@/types/navigation';
+import type { SocialLinkItem } from '@/types/cms';
+import type { PageId, SubPageId } from '@/types/navigation';
 
 export const NAVIGATION_PAGES: SubPageId[] = [
   'about',
@@ -6,13 +7,6 @@ export const NAVIGATION_PAGES: SubPageId[] = [
   'events',
   'network',
   'contact',
-];
-
-export const EVENT_CATEGORY_IDS: EventCategoryId[] = [
-  'all',
-  'conference',
-  'country',
-  'networking',
 ];
 
 export const PAGE_SLUGS: Record<PageId, string> = {
@@ -40,20 +34,8 @@ export const SLUG_TO_PAGE: Record<string, PageId> = {
   contact: 'contact',
 };
 
-export const SOCIAL_LINKS = [
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com',
-  },
-  {
-    id: 'facebook',
-    label: 'Facebook',
-    href: 'https://www.facebook.com',
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    href: 'https://www.instagram.com',
-  },
-] as const;
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com' },
+  { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com' },
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com' },
+];

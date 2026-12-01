@@ -2,10 +2,9 @@ import type {
   EventCategoryId,
   EventFormat,
   HeroSlide,
+  HeroSubPageId,
   PageId,
   ProgramField,
-  RoadmapPhase,
-  SubPageId,
   TextCardItem,
 } from '@/types/navigation';
 
@@ -13,7 +12,6 @@ export interface SiteDictionary {
   meta: {
     siteTitle: string;
     homeTitle: string;
-    description: string;
   };
   topBar: {
     regions: string;
@@ -53,46 +51,21 @@ export interface SiteDictionary {
     networkTitle: string;
     networkBody: string;
     networkCta: string;
-    roadmapEyebrow: string;
-    roadmapTitle: string;
-    roadmapFootnote: string;
-    phasePrefix: string;
-    phases: RoadmapPhase[];
   };
-  subpageHeaders: Record<SubPageId, { title: string; subtitle: string }>;
+  subpageHeaders: Record<HeroSubPageId, { title: string; subtitle: string }>;
   about: {
     visionEyebrow: string;
     visionTitleLine1: string;
     visionTitleLine2: string;
-    visionLead: string;
     visionBody: string;
     visionImageAlt: string;
-    principlesTitle: string;
-    principles: TextCardItem[];
-    orgEyebrow: string;
-    orgTitle: string;
-    orgBody: string;
-    orgPillars: TextCardItem[];
   };
   programs: {
     intro: string;
     fields: ProgramField[];
-    knowledgeEyebrow: string;
-    knowledgeTitle: string;
-    knowledgeBody: string;
-    knowledgeCta: string;
-    knowledgeTopic: string;
   };
   events: {
-    tabsAriaLabel: string;
-    tabPlanned: string;
-    tabArchive: string;
-    archiveEyebrow: string;
-    archiveTitle: string;
-    archiveBody: string;
-    plannedDisclaimer: string;
     categories: Record<EventCategoryId, string>;
-    badgeInPlanning: string;
     registerInterestCta: string;
     topicPrefix: string;
     formats: EventFormat[];
@@ -115,21 +88,17 @@ export interface SiteDictionary {
     titleLine2: string;
     orgName: string;
     orgRegions: string;
-    intro: string;
     actionsEyebrow: string;
-    actionsHint: string;
+    messageTabLabel: string;
+    messageButtonSublabel: string;
     memberButtonLabel: string;
     memberButtonSublabel: string;
     donateButtonLabel: string;
     donateButtonSublabel: string;
-    generalModeLabel: string;
-    messageTabLabel: string;
-    messageButtonSublabel: string;
     receiptEmailNote: string;
     previewNotice: string;
     formTitle: string;
     memberFormTitle: string;
-    memberFormInfo: string;
     memberTypeLabel: string;
     memberTypes: {
       individual: string;
@@ -139,7 +108,6 @@ export interface SiteDictionary {
     memberTopic: string;
     memberSubmitCta: string;
     donateFormTitle: string;
-    donateFormInfo: string;
     donateAmountLabel: string;
     donateCustomLabel: string;
     donateCustomPlaceholder: string;
@@ -155,13 +123,7 @@ export interface SiteDictionary {
     copiedLabel: string;
     giroCodeAlt: string;
     giroCodeCaption: string;
-    bankPlaceholderNotice: string;
-    simplifiedReceiptTitle: string;
-    simplifiedReceiptBody: string;
     simplifiedReceiptCta: string;
-    officialReceiptStepsTitle: string;
-    officialReceiptStep1: string;
-    officialReceiptStep2: string;
     addressLegend: string;
     streetLabel: string;
     postalCodeLabel: string;
@@ -198,7 +160,6 @@ export interface SiteDictionary {
     partnershipTopic: string;
     contactLink: string;
     stayConnectedHeading: string;
-    stayConnectedBody: string;
     exchangeCta: string;
     exchangeTopic: string;
     copyrightSuffix: string;

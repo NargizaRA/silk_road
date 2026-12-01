@@ -4,8 +4,6 @@ export const de: SiteDictionary = {
   meta: {
     siteTitle: 'Silk Road Connect Too e.V.',
     homeTitle: 'Silk Road Connect Too e.V. — Connecting Cultures. Enabling Partnerships.',
-    description:
-      'Silk Road Connect Too e.V. verbindet Deutschland, Zentralasien und die Seidenstraßenregionen durch Kultur, Bildung, Wirtschaft und Dialog.',
   },
   topBar: {
     regions: 'Deutschland · Zentralasien · Seidenstraßenregionen',
@@ -71,30 +69,6 @@ export const de: SiteDictionary = {
     networkBody:
       'Unternehmen, Institutionen, Wissenschaft und Diaspora: Wir möchten Menschen zusammenbringen, die zwischen Regionen Brücken bauen. Gestalten Sie die Plattform als Mitglied, Förderer oder Programmpartner mit.',
     networkCta: 'Teil des Netzwerks werden',
-    roadmapEyebrow: 'Unser Weg',
-    roadmapTitle: 'Von der Vision zur Zusammenarbeit.',
-    roadmapFootnote: 'Geplanter Aufbau in den ersten zwölf Monaten.',
-    phasePrefix: 'Phase',
-    phases: [
-      {
-        number: '01',
-        timeframe: '0–3 Monate',
-        title: 'Die Grundlage schaffen.',
-        text: 'Struktur und Positionierung finalisieren, erste Partner gewinnen und die Kommunikationsbasis aufbauen.',
-      },
-      {
-        number: '02',
-        timeframe: '3–6 Monate',
-        title: 'Ins Handeln kommen.',
-        text: 'Erste Veranstaltungen entwickeln, Fördermittel beantragen und das Netzwerk gezielt ausbauen.',
-      },
-      {
-        number: '03',
-        timeframe: '6–12 Monate',
-        title: 'Wirkung verstärken.',
-        text: 'Ein Leuchtturm-Event etablieren, Partnerschaften vertiefen und erfolgreiche Programme skalieren.',
-      },
-    ],
   },
   subpageHeaders: {
     about: {
@@ -116,54 +90,15 @@ export const de: SiteDictionary = {
       subtitle:
         'Wir verbinden Akteure, verstärken bestehende Initiativen und schaffen Raum für vertrauensvolle, langfristige Partnerschaften.',
     },
-    contact: {
-      title: 'Lassen Sie uns Brücken bauen.',
-      subtitle:
-        'Eine Kooperation, eine Programmidee oder Interesse an einer Mitgliedschaft? Wir freuen uns auf den Austausch.',
-    },
   },
   about: {
     visionEyebrow: 'Vision & Mission',
     visionTitleLine1: 'Eine Plattform.',
     visionTitleLine2: 'Viele Möglichkeiten.',
-    visionLead: 'Langfristige Beziehungen beginnen im Dialog.',
     visionBody:
       'Unsere Mission: nachhaltige Beziehungen durch kulturellen Austausch, Bildungsinitiativen und zivilgesellschaftlichen Dialog fördern. Wir setzen auf Soft Power – auf Vertrauen, Verständnis und persönliche Verbindungen als Grundlage erfolgreicher Kooperation.',
     visionImageAlt:
       'Kulturelle Veranstaltung mit Live-Geigenmusik und Kunstausstellung vor Publikum',
-    principlesTitle: 'Unser Anspruch.',
-    principles: [
-      {
-        title: 'Ergänzen statt konkurrieren',
-        text: 'Wir ergänzen wirtschaftliche und politische Institutionen durch kulturelle und gesellschaftliche Zugänge und verstärken bestehende Initiativen.',
-      },
-      {
-        title: 'Qualität statt Quantität',
-        text: 'Wir setzen auf sorgfältig gestaltete Formate, starke Netzwerke und professionelles Auftreten.',
-      },
-      {
-        title: 'Wirtschaft und Kultur verbinden',
-        text: 'Wir wollen wirtschaftliche Kooperation durch kulturelle und gesellschaftliche Programme unterstützen und als Schnittstelle zwischen Wirtschaft, Kultur und Politik wirken.',
-      },
-      {
-        title: 'Europa und Zentralasien vernetzen',
-        text: 'Wir möchten belastbare Netzwerke aufbauen und uns als relevanter Akteur im Austausch zwischen Europa und Zentralasien etablieren.',
-      },
-    ],
-    orgEyebrow: 'Organisation im Aufbau',
-    orgTitle: 'Strategisch denken. Gemeinsam handeln.',
-    orgBody:
-      'Die vorgesehene Struktur verbindet einen strategisch vernetzten Vorstand, einen Beirat aus Wirtschaft, Politik und Wissenschaft sowie ein operatives Team. Besetzung und persönliche Profile werden nach Bestätigung ergänzt.',
-    orgPillars: [
-      {
-        title: 'Fundraising & Partnerships',
-        text: 'Aufbau und Pflege von Förderbeziehungen, Programmpartnerschaften und strategischen Kooperationen.',
-      },
-      {
-        title: 'Programme & Kommunikation',
-        text: 'Programm- und Eventmanagement sowie Kommunikation und Public Affairs für eine professionelle Außenwirkung.',
-      },
-    ],
   },
   programs: {
     intro:
@@ -202,30 +137,13 @@ export const de: SiteDictionary = {
         text: 'Communities und Diaspora sind Brücken zwischen Gesellschaften. Ihre Erfahrungen und Netzwerke geben dem Austausch Tiefe.',
       },
     ],
-    knowledgeEyebrow: 'Wissen teilen',
-    knowledgeTitle: 'Impulse für den Dialog.',
-    knowledgeBody:
-      'Geplant sind Publikationen und Reports, Policy-Dialoge sowie Panels und Konferenzen. Sie sollen Perspektiven aus Wirtschaft, Wissenschaft und Gesellschaft zusammenführen und den Austausch Europa–Zentralasien stärken.',
-    knowledgeCta: 'Ein Programm mitgestalten',
-    knowledgeTopic: 'Programmkooperation',
   },
   events: {
-    tabsAriaLabel: 'Veranstaltungsübersicht',
-    tabPlanned: 'Geplante Formate',
-    tabArchive: 'Rückblick & Archiv',
-    archiveEyebrow: 'Rückblick',
-    archiveTitle: 'Hier entstehen gemeinsame Geschichten.',
-    archiveBody:
-      'Aktuell sind noch keine Veranstaltungsrückblicke veröffentlicht. Nach den ersten bestätigten Veranstaltungen können hier Eindrücke und Ergebnisse ergänzt werden.',
-    plannedDisclaimer:
-      'Diese Formate sind Teil unseres Betriebskonzepts. Termine, Orte und Anmeldemöglichkeiten stehen noch nicht fest. Eine Vormerkung im Vorschauformular ist keine Anmeldung.',
     categories: {
-      all: 'Alle',
       conference: 'Konferenz',
       country: 'Länderfokus',
       networking: 'Networking',
     },
-    badgeInPlanning: 'In Planung',
     registerInterestCta: 'Interesse vormerken',
     topicPrefix: 'Veranstaltung',
     formats: [
@@ -344,25 +262,19 @@ export const de: SiteDictionary = {
     titleLine2: 'Unser nächster Schritt.',
     orgName: 'Silk Road Connect Too e.V.',
     orgRegions: 'Deutschland · Zentralasien · Seidenstraßenregionen',
-    intro:
-      'Wir möchten mit Unternehmen, Institutionen, Wissenschaft und engagierten Menschen ins Gespräch kommen. Verbindliche Kontakt- und Registerdaten werden nach Bestätigung ergänzt.',
     actionsEyebrow: 'Engagieren & Unterstützen',
-    actionsHint: 'Wählen Sie eine Option — das Formular passt sich direkt Ihrem Anliegen an.',
+    messageTabLabel: 'Nachricht schreiben',
+    messageButtonSublabel: 'Fragen, Kooperationen & Austausch',
     memberButtonLabel: 'Mitglied werden',
     memberButtonSublabel: 'Aktiv im Netzwerk mitwirken',
     donateButtonLabel: 'Spenden',
     donateButtonSublabel: 'Projekte & Austausch fördern',
-    generalModeLabel: 'Allgemeine Anfrage',
-    messageTabLabel: 'Nachricht schreiben',
-    messageButtonSublabel: 'Fragen, Kooperationen & Austausch',
     receiptEmailNote:
       'Nach Zahlungseingang mit dem obigen Verwendungszweck senden wir Ihre offizielle Spendenquittung per E-Mail.',
     previewNotice:
       'Vorschau: Angaben werden nur lokal im Browser gespeichert und nicht versendet.',
     formTitle: 'Nachricht schreiben',
     memberFormTitle: 'Mitgliedschaft anfragen',
-    memberFormInfo:
-      'Ob als Privatperson, Fördermitglied oder Unternehmen — teilen Sie uns mit, wie Sie Silk Road Connect Too e.V. begleiten möchten. Wir melden uns mit allen Details zu Beiträgen und Aufnahme.',
     memberTypeLabel: 'Gewünschte Mitgliedschaft',
     memberTypes: {
       individual: 'Privatperson',
@@ -372,8 +284,6 @@ export const de: SiteDictionary = {
     memberTopic: 'Mitgliedschaft anfragen',
     memberSubmitCta: 'Mitgliedschaft unverbindlich vormerken',
     donateFormTitle: 'Spende & Förderung',
-    donateFormInfo:
-      'Mit Ihrer Unterstützung ermöglichen Sie Kultur-, Bildungs- und Dialogprojekte. Überweisen Sie direkt per GiroCode oder IBAN — sicher und ohne Drittanbieter.',
     donateAmountLabel: 'Gewünschter Förderbetrag',
     donateCustomLabel: 'Individuell',
     donateCustomPlaceholder: 'Betrag in EUR (z. B. 350)',
@@ -390,23 +300,12 @@ export const de: SiteDictionary = {
     copiedLabel: 'Kopiert ✓',
     giroCodeAlt: 'EPC GiroCode QR-Code für SEPA-Überweisung',
     giroCodeCaption: 'Mit Banking-App scannen',
-    bankPlaceholderNotice:
-      'Vorschau: Muster-IBAN. Die verbindliche Bankverbindung wird nach Eintragung und Bestätigung hinterlegt.',
-    simplifiedReceiptTitle: 'Bis 300 €: Vereinfachter Spendennachweis',
-    simplifiedReceiptBody:
-      'Für Spenden bis 300 € genügt dem Finanzamt Ihr Kontoauszug zusammen mit unserem vereinfachten Spendennachweis (§ 50 Abs. 4 EStDV) — eine gesonderte Anfrage ist nicht nötig.',
     simplifiedReceiptCta: 'Vereinfachten Nachweis als PDF öffnen',
-    officialReceiptStepsTitle: 'Sicherer Ablauf für Ihre Spendenquittung',
-    officialReceiptStep1:
-      '1. Name, E-Mail und Postanschrift eintragen und unverbindlich vormerken.',
-    officialReceiptStep2:
-      '2. Mit dem oben angezeigten Verwendungszweck überweisen — nach Zahlungseingang erhalten Sie Ihre offizielle Zuwendungsbestätigung per E-Mail.',
     addressLegend: 'Postanschrift für die Zuwendungsbestätigung',
     streetLabel: 'Straße & Hausnummer',
     postalCodeLabel: 'PLZ',
     cityLabel: 'Ort',
-    donateStatusHint:
-      'Bitte verwenden Sie bei Ihrer Überweisung unbedingt den Verwendungszweck:',
+    donateStatusHint: 'Bitte verwenden Sie bei Ihrer Überweisung unbedingt den Verwendungszweck:',
     statusSavedTitle: 'Lokal vorgemerkt.',
     statusFallbackTitle: 'Vorschau abgeschlossen.',
     statusSavedBody: 'Ihre Angaben wurden in diesem Browser gespeichert.',
@@ -440,8 +339,6 @@ export const de: SiteDictionary = {
     partnershipTopic: 'Partnerschaft',
     contactLink: 'Kontakt',
     stayConnectedHeading: 'In Verbindung bleiben',
-    stayConnectedBody:
-      'LinkedIn und Newsletter sind im Aufbau. Offizielle Kanäle werden nach Einrichtung ergänzt.',
     exchangeCta: 'Austausch vormerken ↗',
     exchangeTopic: 'Netzwerk & Austausch',
     copyrightSuffix: 'Silk Road Connect Too e.V. · Website-Vorschau',
@@ -450,6 +347,6 @@ export const de: SiteDictionary = {
     imprintText:
       'Dies ist eine Website-Vorschau auf Grundlage des strategischen Betriebskonzepts. Verbindliche Anschrift, vertretungsberechtigte Personen und Registerangaben müssen vor Veröffentlichung ergänzt werden.',
     privacyText:
-      'Das Vorschauformular speichert Angaben ausschließlich lokal in diesem Browser unter „silk-road-connect-inquiry“. Es erfolgt keine Übermittlung an einen Server. Die Angaben können über die Website-Daten im Browser gelöscht werden. Google Fonts werden beim Aufruf von Drittanbietern geladen. Vor Veröffentlichung ist eine vollständige Datenschutzerklärung erforderlich.',
+      'Das Vorschauformular speichert Angaben ausschließlich lokal in diesem Browser unter „silk-road-connect-inquiries“. Es erfolgt keine Übermittlung an einen Server. Die Angaben können über die Website-Daten im Browser gelöscht werden. Google Fonts werden beim Aufruf von Drittanbietern geladen. Vor Veröffentlichung ist eine vollständige Datenschutzerklärung erforderlich.',
   },
 };

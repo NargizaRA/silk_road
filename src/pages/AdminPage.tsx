@@ -125,11 +125,7 @@ export default function AdminPage({ onExit }: AdminPageProps) {
               >
                 <span>{tab.label}</span>
                 {typeof tab.badge === 'number' && tab.badge > 0 && (
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                      isSelected ? 'bg-[#65734B] text-white' : 'bg-[#65734B] text-white'
-                    }`}
-                  >
+                  <span className="rounded-full bg-[#65734B] px-2 py-0.5 text-[11px] font-bold text-white">
                     {tab.badge}
                   </span>
                 )}

@@ -9,6 +9,7 @@ import {
   setAdminPassword,
   type GitHubPublishConfig,
 } from '@/utils/adminAuth';
+import { downloadBlob } from '@/utils/browser';
 import {
   clearStoredInquiries,
   deleteStoredInquiry,
@@ -64,13 +65,11 @@ export function AdminInbox({ onCountChange }: AdminInboxProps) {
     const csv = [headers, ...rows]
       .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(';'))
       .join('\n');
-    const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `silk-road-anfragen-${new Date().toISOString().slice(0, 10)}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadBlob(
+      `\uFEFF${csv}`,
+      'text/csv;charset=utf-8;',
+      `silk-road-anfragen-${new Date().toISOString().slice(0, 10)}.csv`,
+    );
   }
 
   return (
@@ -218,15 +217,11 @@ export function AdminPublishAndSecurity() {
   const [passwordStatus, setPasswordStatus] = useState('');
 
   function handleDownloadJson() {
-    const blob = new Blob([JSON.stringify(content, null, 2)], {
-      type: 'application/json;charset=utf-8;',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'site-content.json';
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadBlob(
+      JSON.stringify(content, null, 2),
+      'application/json;charset=utf-8;',
+      'site-content.json',
+    );
   }
 
   async function handleUploadJson(file: File | undefined) {

@@ -4,8 +4,6 @@ export const en: SiteDictionary = {
   meta: {
     siteTitle: 'Silk Road Connect Too e.V.',
     homeTitle: 'Silk Road Connect Too e.V. — Connecting Cultures. Enabling Partnerships.',
-    description:
-      'Silk Road Connect Too e.V. connects Germany, Central Asia, and the Silk Road regions through culture, education, business, and dialogue.',
   },
   topBar: {
     regions: 'Germany · Central Asia · Silk Road Regions',
@@ -71,30 +69,6 @@ export const en: SiteDictionary = {
     networkBody:
       'Businesses, institutions, academia, and diaspora: we bring together people who build bridges across regions. Help shape the platform as a member, supporter, or program partner.',
     networkCta: 'Join the network',
-    roadmapEyebrow: 'Our Path',
-    roadmapTitle: 'From vision to collaboration.',
-    roadmapFootnote: 'Planned rollout over the first twelve months.',
-    phasePrefix: 'Phase',
-    phases: [
-      {
-        number: '01',
-        timeframe: '0–3 Months',
-        title: 'Laying the foundation.',
-        text: 'Finalize structure and positioning, win initial partners, and establish our communications foundation.',
-      },
-      {
-        number: '02',
-        timeframe: '3–6 Months',
-        title: 'Taking action.',
-        text: 'Develop initial events, apply for funding, and expand the network strategically.',
-      },
-      {
-        number: '03',
-        timeframe: '6–12 Months',
-        title: 'Amplifying impact.',
-        text: 'Establish a flagship event, deepen partnerships, and scale successful programs.',
-      },
-    ],
   },
   subpageHeaders: {
     about: {
@@ -116,53 +90,14 @@ export const en: SiteDictionary = {
       subtitle:
         'We connect key actors, amplify existing initiatives, and create space for trusted, long-term partnerships.',
     },
-    contact: {
-      title: 'Let us build bridges.',
-      subtitle:
-        'A cooperation idea, a program proposal, or interest in partnering? We look forward to connecting.',
-    },
   },
   about: {
     visionEyebrow: 'Vision & Mission',
     visionTitleLine1: 'One Platform.',
     visionTitleLine2: 'Many Possibilities.',
-    visionLead: 'Lasting relationships begin with dialogue.',
     visionBody:
       'Our mission is to foster lasting relationships through cultural exchange, educational initiatives, and civil-society dialogue. We believe in soft power — in trust, mutual understanding, and personal connections as the basis of successful cooperation.',
     visionImageAlt: 'Cultural event featuring live violin music and an art exhibition for guests',
-    principlesTitle: 'Our Principles.',
-    principles: [
-      {
-        title: 'Complementing, not competing',
-        text: 'We complement economic and political institutions through cultural and civic access, strengthening existing initiatives.',
-      },
-      {
-        title: 'Quality over quantity',
-        text: 'We focus on carefully curated formats, strong networks, and a professional presence.',
-      },
-      {
-        title: 'Connecting business and culture',
-        text: 'We support economic cooperation through cultural and social programs, acting as an interface between business, culture, and politics.',
-      },
-      {
-        title: 'Connecting Europe and Central Asia',
-        text: 'We build resilient networks and establish ourselves as a relevant voice in exchange between Europe and Central Asia.',
-      },
-    ],
-    orgEyebrow: 'Organization in Development',
-    orgTitle: 'Thinking strategically. Acting together.',
-    orgBody:
-      'The planned structure combines a strategically connected board, an advisory council from business, politics, and academia, and an operational team. Appointments and personal profiles will be added upon confirmation.',
-    orgPillars: [
-      {
-        title: 'Fundraising & Partnerships',
-        text: 'Building and nurturing funding relationships, program partnerships, and strategic collaborations.',
-      },
-      {
-        title: 'Programs & Communications',
-        text: 'Program and event management alongside communications and public affairs for a strong public profile.',
-      },
-    ],
   },
   programs: {
     intro:
@@ -201,30 +136,13 @@ export const en: SiteDictionary = {
         text: 'Communities and diaspora serve as bridges between societies. Their experience and networks give depth to our exchange.',
       },
     ],
-    knowledgeEyebrow: 'Sharing Knowledge',
-    knowledgeTitle: 'Impulses for dialogue.',
-    knowledgeBody:
-      'Planned initiatives include publications and reports, policy dialogues, panels, and conferences designed to bring together perspectives from business, academia, and society and deepen Europe–Central Asia exchange.',
-    knowledgeCta: 'Co-create a program',
-    knowledgeTopic: 'Program cooperation',
   },
   events: {
-    tabsAriaLabel: 'Events overview',
-    tabPlanned: 'Planned Formats',
-    tabArchive: 'Recap & Archive',
-    archiveEyebrow: 'Recap',
-    archiveTitle: 'Shared stories take shape here.',
-    archiveBody:
-      'No event recaps have been published yet. Impressions and outcomes will be added here following our first confirmed events.',
-    plannedDisclaimer:
-      'These formats are part of our strategic concept. Dates, venues, and registration options are not yet finalized. Submitting the preview form is not a formal registration.',
     categories: {
-      all: 'All',
       conference: 'Conference',
       country: 'Country Focus',
       networking: 'Networking',
     },
-    badgeInPlanning: 'In Planning',
     registerInterestCta: 'Register interest',
     topicPrefix: 'Event',
     formats: [
@@ -343,25 +261,19 @@ export const en: SiteDictionary = {
     titleLine2: 'Our next step.',
     orgName: 'Silk Road Connect Too e.V.',
     orgRegions: 'Germany · Central Asia · Silk Road Regions',
-    intro:
-      'We look forward to connecting with businesses, institutions, academia, and engaged individuals. Official contact and registry details will be added upon confirmation.',
     actionsEyebrow: 'Get Involved & Support',
-    actionsHint: 'Choose an option — the form will adapt directly to your request.',
+    messageTabLabel: 'Write a Message',
+    messageButtonSublabel: 'Questions, partnerships & exchange',
     memberButtonLabel: 'Become a Member',
     memberButtonSublabel: 'Actively shape the network',
     donateButtonLabel: 'Donate',
     donateButtonSublabel: 'Support projects & exchange',
-    generalModeLabel: 'General Inquiry',
-    messageTabLabel: 'Write a Message',
-    messageButtonSublabel: 'Questions, partnerships & exchange',
     receiptEmailNote:
       'Once your transfer arrives with the reference above, we will email your official donation receipt.',
     previewNotice:
       'Preview: Entries are stored locally in your browser only and are not transmitted.',
     formTitle: 'Write a Message',
     memberFormTitle: 'Request Membership',
-    memberFormInfo:
-      'Whether as an individual, supporting member, or organization — let us know how you would like to participate in Silk Road Connect Too e.V. We will follow up with membership details.',
     memberTypeLabel: 'Preferred membership type',
     memberTypes: {
       individual: 'Individual',
@@ -371,8 +283,6 @@ export const en: SiteDictionary = {
     memberTopic: 'Membership Inquiry',
     memberSubmitCta: 'Register membership interest',
     donateFormTitle: 'Donation & Support',
-    donateFormInfo:
-      'Your contribution helps enable cultural, educational, and dialogue projects. Transfer directly via GiroCode or IBAN — securely and without third-party platforms.',
     donateAmountLabel: 'Preferred contribution',
     donateCustomLabel: 'Custom',
     donateCustomPlaceholder: 'Amount in EUR (e.g. 350)',
@@ -389,17 +299,7 @@ export const en: SiteDictionary = {
     copiedLabel: 'Copied ✓',
     giroCodeAlt: 'EPC GiroCode QR code for SEPA bank transfer',
     giroCodeCaption: 'Scan with banking app',
-    bankPlaceholderNotice:
-      'Preview: placeholder IBAN. Official bank account details will be published upon registration and confirmation.',
-    simplifiedReceiptTitle: 'Up to €300: Simplified Tax Proof',
-    simplifiedReceiptBody:
-      'For donations up to €300, German tax offices accept your bank statement together with our simplified donation proof (§ 50 Abs. 4 EStDV) — no separate request needed.',
     simplifiedReceiptCta: 'Open simplified proof as PDF',
-    officialReceiptStepsTitle: 'Safe 2-step process for your official receipt',
-    officialReceiptStep1:
-      '1. Enter your name, email, and postal address and submit your receipt request.',
-    officialReceiptStep2:
-      '2. Transfer using the payment reference shown above — once funds arrive, we will send your official PDF receipt by email.',
     addressLegend: 'Postal address for donation receipt',
     streetLabel: 'Street & number',
     postalCodeLabel: 'Postal code',
@@ -437,8 +337,6 @@ export const en: SiteDictionary = {
     partnershipTopic: 'Partnership',
     contactLink: 'Contact',
     stayConnectedHeading: 'Stay Connected',
-    stayConnectedBody:
-      'LinkedIn and our newsletter are currently in preparation. Official channels will follow upon launch.',
     exchangeCta: 'Register for exchange ↗',
     exchangeTopic: 'Network & Exchange',
     copyrightSuffix: 'Silk Road Connect Too e.V. · Website Preview',
@@ -447,6 +345,6 @@ export const en: SiteDictionary = {
     imprintText:
       'This is a website preview based on our strategic operating concept. Binding address, authorized representatives, and registry details must be added prior to publication.',
     privacyText:
-      'The preview form stores entries solely locally in this browser under “silk-road-connect-inquiry”. No data is transmitted to a server. Entries can be deleted via your browser site data settings. Google Fonts are loaded from third-party servers. A complete privacy policy is required prior to publication.',
+      'The preview form stores entries solely locally in this browser under “silk-road-connect-inquiries”. No data is transmitted to a server. Entries can be deleted via your browser site data settings. Google Fonts are loaded from third-party servers. A complete privacy policy is required prior to publication.',
   },
 };

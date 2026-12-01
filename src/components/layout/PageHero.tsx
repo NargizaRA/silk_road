@@ -1,9 +1,9 @@
 import { useLanguage } from '@/i18n/LanguageContext';
-import type { NavigateFn, SubPageId } from '@/types/navigation';
+import type { HeroSubPageId, NavigateFn } from '@/types/navigation';
 import { displayHeadingClass, eyebrowClass, sectionContainerClass } from '@/components/ui/styles';
 
 interface PageHeroProps {
-  page: SubPageId;
+  page: HeroSubPageId;
   onNavigate: NavigateFn;
 }
 

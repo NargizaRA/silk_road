@@ -4,7 +4,9 @@ export type PageId = 'home' | 'about' | 'programs' | 'events' | 'network' | 'con
 
 export type SubPageId = Exclude<PageId, 'home'>;
 
-export type EventCategoryId = 'all' | 'conference' | 'country' | 'networking';
+export type HeroSubPageId = Exclude<SubPageId, 'contact'>;
+
+export type EventCategoryId = 'conference' | 'country' | 'networking';
 
 export type LegalSectionId = '' | 'imprint' | 'privacy';
 
@@ -28,7 +30,7 @@ export interface EventFormat {
   title: string;
   date: string;
   status: 'upcoming' | 'past';
-  category: Exclude<EventCategoryId, 'all'>;
+  category: EventCategoryId;
   categoryLabel: string;
   image: string;
   alt: string;
@@ -36,13 +38,6 @@ export interface EventFormat {
 }
 
 export interface TextCardItem {
-  title: string;
-  text: string;
-}
-
-export interface RoadmapPhase {
-  number: string;
-  timeframe: string;
   title: string;
   text: string;
 }

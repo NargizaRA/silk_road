@@ -3,10 +3,8 @@ import type { Language } from '@/types/navigation';
 
 export interface DonationSettings {
   recipient: string;
-  bankName: string;
   iban: string;
   bic: string;
-  isPlaceholder: boolean;
   simplifiedReceiptLimitEur: number;
   taxNoticeDe: string;
   taxNoticeEn: string;

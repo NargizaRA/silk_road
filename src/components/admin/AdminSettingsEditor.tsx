@@ -66,9 +66,7 @@ export function AdminSettingsEditor({ editLang }: AdminSettingsEditorProps) {
             <input
               type="text"
               value={bank.iban}
-              onChange={(e) =>
-                updateDonationConfig({ ...bank, iban: e.target.value, isPlaceholder: false })
-              }
+              onChange={(e) => updateDonationConfig({ ...bank, iban: e.target.value })}
               className={`${inputFieldClass} font-mono`}
             />
           </label>
@@ -77,9 +75,7 @@ export function AdminSettingsEditor({ editLang }: AdminSettingsEditorProps) {
             <input
               type="text"
               value={bank.bic}
-              onChange={(e) =>
-                updateDonationConfig({ ...bank, bic: e.target.value, isPlaceholder: false })
-              }
+              onChange={(e) => updateDonationConfig({ ...bank, bic: e.target.value })}
               className={`${inputFieldClass} font-mono`}
             />
           </label>
