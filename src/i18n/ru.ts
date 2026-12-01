@@ -231,6 +231,8 @@ export const ru: SiteDictionary = {
       {
         id: 'conference-berlin',
         title: 'Silk Road Conference Berlin',
+        date: '15 мая 2027 · Берлин',
+        status: 'upcoming',
         category: 'conference',
         categoryLabel: 'Конференция',
         image: '/images/silk-road-hero.png',
@@ -240,6 +242,8 @@ export const ru: SiteDictionary = {
       {
         id: 'central-asia-focus',
         title: 'Центральная Азия в фокусе',
+        date: '18 июня 2027 · Берлин',
+        status: 'upcoming',
         category: 'country',
         categoryLabel: 'Фокус на регион',
         image: '/images/kyrgyz-landscape.png',
@@ -249,6 +253,8 @@ export const ru: SiteDictionary = {
       {
         id: 'business-culture-forum',
         title: 'Business & Culture Forum',
+        date: '24 сентября 2027 · Берлин',
+        status: 'upcoming',
         category: 'networking',
         categoryLabel: 'Нетворкинг',
         image: '/images/hero/silk-road-01.jpg',
@@ -257,12 +263,14 @@ export const ru: SiteDictionary = {
       },
       {
         id: 'network-evenings',
-        title: 'Вечера нетворкинга Silk Road',
+        title: 'Вечер нетворкинга Silk Road',
+        date: '14 ноября 2026 · Берлин',
+        status: 'past',
         category: 'networking',
         categoryLabel: 'Нетворкинг',
         image: '/images/hero/silk-road-03.jpg',
         alt: 'Вечерний приём и неформальное общение на вечере нетворкинга Silk Road',
-        text: 'Неформальные вечера обмена и встречи участников, которые способствуют прочным отношениям и развитию активного сообщества.',
+        text: 'Неформальный вечер обмена и встреча участников, укрепляющая прочные отношения и активное сообщество.',
       },
     ],
   },

@@ -26,6 +26,8 @@ export interface ProgramField {
 export interface EventFormat {
   id: string;
   title: string;
+  date: string;
+  status: 'upcoming' | 'past';
   category: Exclude<EventCategoryId, 'all'>;
   categoryLabel: string;
   image: string;

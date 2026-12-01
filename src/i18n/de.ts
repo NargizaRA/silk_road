@@ -232,6 +232,8 @@ export const de: SiteDictionary = {
       {
         id: 'conference-berlin',
         title: 'Silk Road Conference Berlin',
+        date: '15. Mai 2027 · Berlin',
+        status: 'upcoming',
         category: 'conference',
         categoryLabel: 'Konferenz',
         image: '/images/silk-road-hero.png',
@@ -241,6 +243,8 @@ export const de: SiteDictionary = {
       {
         id: 'central-asia-focus',
         title: 'Zentralasien im Fokus',
+        date: '18. Juni 2027 · Berlin',
+        status: 'upcoming',
         category: 'country',
         categoryLabel: 'Länderfokus',
         image: '/images/kyrgyz-landscape.png',
@@ -250,6 +254,8 @@ export const de: SiteDictionary = {
       {
         id: 'business-culture-forum',
         title: 'Business & Culture Forum',
+        date: '24. September 2027 · Berlin',
+        status: 'upcoming',
         category: 'networking',
         categoryLabel: 'Networking',
         image: '/images/hero/silk-road-01.jpg',
@@ -258,12 +264,14 @@ export const de: SiteDictionary = {
       },
       {
         id: 'network-evenings',
-        title: 'Silk Road Netzwerkabende',
+        title: 'Silk Road Netzwerkabend',
+        date: '14. November 2026 · Berlin',
+        status: 'past',
         category: 'networking',
         categoryLabel: 'Networking',
         image: '/images/hero/silk-road-03.jpg',
         alt: 'Abendempfang und informeller Austausch beim Silk Road Netzwerkabend',
-        text: 'Geplant sind informelle Austauschabende und Mitgliederformate, die tragfähige Beziehungen und eine langfristig aktive Community ermöglichen.',
+        text: 'Informeller Austauschabend für Partner, Gäste und Mitglieder, der tragfähige Beziehungen und eine langfristig aktive Community fördert.',
       },
     ],
   },

@@ -231,6 +231,8 @@ export const en: SiteDictionary = {
       {
         id: 'conference-berlin',
         title: 'Silk Road Conference Berlin',
+        date: 'May 15, 2027 · Berlin',
+        status: 'upcoming',
         category: 'conference',
         categoryLabel: 'Conference',
         image: '/images/silk-road-hero.png',
@@ -240,6 +242,8 @@ export const en: SiteDictionary = {
       {
         id: 'central-asia-focus',
         title: 'Central Asia in Focus',
+        date: 'June 18, 2027 · Berlin',
+        status: 'upcoming',
         category: 'country',
         categoryLabel: 'Country Focus',
         image: '/images/kyrgyz-landscape.png',
@@ -249,6 +253,8 @@ export const en: SiteDictionary = {
       {
         id: 'business-culture-forum',
         title: 'Business & Culture Forum',
+        date: 'September 24, 2027 · Berlin',
+        status: 'upcoming',
         category: 'networking',
         categoryLabel: 'Networking',
         image: '/images/hero/silk-road-01.jpg',
@@ -257,12 +263,14 @@ export const en: SiteDictionary = {
       },
       {
         id: 'network-evenings',
-        title: 'Silk Road Networking Evenings',
+        title: 'Silk Road Networking Evening',
+        date: 'November 14, 2026 · Berlin',
+        status: 'past',
         category: 'networking',
         categoryLabel: 'Networking',
         image: '/images/hero/silk-road-03.jpg',
         alt: 'Evening reception and informal exchange at a Silk Road Networking Evening',
-        text: 'Informal exchange evenings and member gatherings designed to foster resilient relationships and a long-term active community.',
+        text: 'An informal exchange evening for partners, guests, and members fostering resilient relationships and an active long-term community.',
       },
     ],
   },
