@@ -19,7 +19,7 @@ export function AboutPage() {
       <ResponsiveImage
         src="/images/about-platform.jpg"
         alt={t.about.visionImageAlt}
-        className="h-[440px] w-full object-cover object-[center_42%] md:h-[520px]"
+        className="aspect-[3/2] w-full object-cover object-center"
       />
     </div>
   );
