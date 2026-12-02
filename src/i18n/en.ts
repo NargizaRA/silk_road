@@ -88,7 +88,7 @@ export const en: SiteDictionary = {
     network: {
       title: 'Complementing, not competing.',
       subtitle:
-        'We connect key actors, amplify existing initiatives, and create space for trusted, long-term partnerships.',
+        'We bring people and organizations together, amplify existing initiatives, and create space for trusted, long-term partnerships.',
     },
   },
   about: {

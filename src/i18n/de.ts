@@ -88,7 +88,7 @@ export const de: SiteDictionary = {
     network: {
       title: 'Ergänzen statt konkurrieren.',
       subtitle:
-        'Wir verbinden Akteure, verstärken bestehende Initiativen und schaffen Raum für vertrauensvolle, langfristige Partnerschaften.',
+        'Wir bringen Menschen und Organisationen zusammen, verstärken bestehende Initiativen und schaffen Raum für vertrauensvolle, langfristige Partnerschaften.',
     },
   },
   about: {
