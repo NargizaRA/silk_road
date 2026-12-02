@@ -102,7 +102,6 @@ export interface SiteDictionary {
     memberTypeLabel: string;
     memberTypes: {
       individual: string;
-      supporter: string;
       corporate: string;
     };
     memberTopic: string;

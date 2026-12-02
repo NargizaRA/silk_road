@@ -278,8 +278,7 @@ export const de: SiteDictionary = {
     memberTypeLabel: 'Gewünschte Mitgliedschaft',
     memberTypes: {
       individual: 'Privatperson',
-      supporter: 'Fördermitglied',
-      corporate: 'Unternehmen / Institution',
+      corporate: 'Unternehmen',
     },
     memberTopic: 'Mitgliedschaft anfragen',
     memberSubmitCta: 'Mitgliedschaft unverbindlich vormerken',

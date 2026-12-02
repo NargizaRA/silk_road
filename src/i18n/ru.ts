@@ -277,8 +277,7 @@ export const ru: SiteDictionary = {
     memberTypeLabel: 'Формат участия',
     memberTypes: {
       individual: 'Частное лицо',
-      supporter: 'Поддерживающий участник',
-      corporate: 'Компания / организация',
+      corporate: 'Компания',
     },
     memberTopic: 'Заявка на членство',
     memberSubmitCta: 'Оставить заявку на участие',

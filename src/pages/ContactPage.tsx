@@ -17,7 +17,7 @@ interface ContactPageProps {
 }
 
 type ContactMode = 'general' | 'member' | 'donate';
-type MemberTypeKey = 'individual' | 'supporter' | 'corporate';
+type MemberTypeKey = 'individual' | 'corporate';
 
 const DONATION_PRESETS = ['25', '50', '100'] as const;
 
@@ -268,8 +268,8 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
             {mode === 'member' && (
               <fieldset>
                 <legend className="text-sm font-medium">{t.contact.memberTypeLabel}</legend>
-                <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                  {(['individual', 'supporter', 'corporate'] as const).map((key) => {
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {(['individual', 'corporate'] as const).map((key) => {
                     const isSelected = memberType === key;
                     return (
                       <button

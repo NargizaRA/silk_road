@@ -277,8 +277,7 @@ export const en: SiteDictionary = {
     memberTypeLabel: 'Preferred membership type',
     memberTypes: {
       individual: 'Individual',
-      supporter: 'Supporting Member',
-      corporate: 'Company / Institution',
+      corporate: 'Company',
     },
     memberTopic: 'Membership Inquiry',
     memberSubmitCta: 'Register membership interest',
