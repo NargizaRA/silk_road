@@ -14,6 +14,7 @@ export const BUILTIN_IMAGES: { label: string; path: string }[] = [
   { label: 'Galerie & Musik (Über uns)', path: '/images/about-platform.jpg' },
   { label: 'Seidenstraße Architektur', path: '/images/silk-road-hero.png' },
   { label: 'Kirgisische Berglandschaft', path: '/images/kyrgyz-landscape.png' },
+  { label: 'Internationale Frauenförderung', path: '/images/events-women-initiative.jpg' },
 ];
 
 export async function sha256Hex(value: string): Promise<string> {
