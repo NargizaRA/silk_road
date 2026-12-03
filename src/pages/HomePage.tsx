@@ -65,9 +65,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       <section className="grid bg-[#e2dec7] md:grid-cols-2">
         <ResponsiveImage
-          src="/images/kyrgyz-landscape.png"
+          src="/images/network-community.jpg"
           alt={t.home.networkSplitImageAlt}
-          className="h-full min-h-80 w-full object-cover"
+          className="h-full min-h-80 w-full object-cover object-[50%_42%]"
         />
         <div className="flex flex-col items-start justify-center px-7 py-16 md:px-12 lg:px-16">
           <p className={eyebrowClass}>{t.home.networkEyebrow}</p>

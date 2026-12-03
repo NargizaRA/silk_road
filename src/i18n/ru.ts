@@ -63,7 +63,8 @@ export const ru: SiteDictionary = {
     eventsEyebrow: 'Встречи и мероприятия',
     eventsTitle: 'Пространство для новых связей.',
     eventsAllCta: 'Все форматы',
-    networkSplitImageAlt: 'Горный пейзаж Кыргызстана с юртой у озера на фоне Тянь-Шаня',
+    networkSplitImageAlt:
+      'Участницы сообщества Silk Road Connect на совместной культурной и диалоговой встрече',
     networkEyebrow: 'Одна сеть. Множество перспектив.',
     networkTitle: 'Смотреть в будущее вместе.',
     networkBody:

@@ -13,6 +13,7 @@ export const BUILTIN_IMAGES: { label: string; path: string }[] = [
   { label: 'Hero 3 — Empfang & Networking', path: '/images/hero/silk-road-03.jpg' },
   { label: 'Galerie & Musik (Über uns)', path: '/images/about-platform.jpg' },
   { label: 'Seidenstraße Architektur', path: '/images/silk-road-hero.png' },
+  { label: 'Netzwerk & Gemeinschaft', path: '/images/network-community.jpg' },
   { label: 'Kirgisische Berglandschaft', path: '/images/kyrgyz-landscape.png' },
   { label: 'Internationale Frauenförderung', path: '/images/events-women-initiative.jpg' },
   { label: 'Kirgisischer Kulturabend Berlin', path: '/images/events-kulturabend-berlin.jpg' },

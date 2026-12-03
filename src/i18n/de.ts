@@ -63,7 +63,8 @@ export const de: SiteDictionary = {
     eventsEyebrow: 'Begegnungen & Veranstaltungen',
     eventsTitle: 'Raum für neue Verbindungen.',
     eventsAllCta: 'Alle Formate',
-    networkSplitImageAlt: 'Kirgisische Berglandschaft mit Jurte am See vor dem Tian-Shan-Gebirge',
+    networkSplitImageAlt:
+      'Teilnehmerinnen des Silk Road Connect Netzwerks bei einer gemeinsamen Kultur- und Dialogveranstaltung',
     networkEyebrow: 'Ein Netzwerk. Viele Perspektiven.',
     networkTitle: 'Gemeinsam weiterdenken.',
     networkBody:
