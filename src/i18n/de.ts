@@ -153,8 +153,8 @@ export const de: SiteDictionary = {
         status: 'past',
         category: 'country',
         categoryLabel: 'Kulturabend',
-        image: '/images/hero/silk-road-02.jpg',
-        alt: 'Kirgisischer Kulturabend in Berlin mit traditioneller Kultur und Musik',
+        image: '/images/events-kulturabend-berlin.jpg',
+        alt: 'Gäste und Künstlerinnen beim Kirgisischen Kulturabend im Löwenpalais Berlin',
         text: 'Der kirgisische Kulturabend präsentierte das musikalische und kulturelle Erbe Kirgisistans und förderte den kulturellen Austausch zwischen Kirgisistan und Deutschland. Das Konzertprogramm umfasste Darbietungen auf traditionellen Musikinstrumenten sowie Auftritte führender Solisten des Kirgisischen Nationalen Akademischen Opern- und Balletttheaters.',
       },
       {

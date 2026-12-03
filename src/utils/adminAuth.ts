@@ -15,6 +15,7 @@ export const BUILTIN_IMAGES: { label: string; path: string }[] = [
   { label: 'Seidenstraße Architektur', path: '/images/silk-road-hero.png' },
   { label: 'Kirgisische Berglandschaft', path: '/images/kyrgyz-landscape.png' },
   { label: 'Internationale Frauenförderung', path: '/images/events-women-initiative.jpg' },
+  { label: 'Kirgisischer Kulturabend Berlin', path: '/images/events-kulturabend-berlin.jpg' },
 ];
 
 export async function sha256Hex(value: string): Promise<string> {

@@ -152,8 +152,8 @@ export const en: SiteDictionary = {
         status: 'past',
         category: 'country',
         categoryLabel: 'Cultural Evening',
-        image: '/images/hero/silk-road-02.jpg',
-        alt: 'Kyrgyz Cultural Evening in Berlin featuring traditional culture and music',
+        image: '/images/events-kulturabend-berlin.jpg',
+        alt: 'Guests and artists at the Kyrgyz Cultural Evening at Löwenpalais Berlin',
         text: 'The Kyrgyz cultural evening showcased the musical and cultural heritage of Kyrgyzstan and fostered cultural exchange between Kyrgyzstan and Germany. The concert program featured performances on traditional musical instruments alongside leading soloists of the Kyrgyz National Academic Opera and Ballet Theater.',
       },
       {
