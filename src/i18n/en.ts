@@ -80,11 +80,6 @@ export const en: SiteDictionary = {
       subtitle:
         'Four areas of action, one shared goal: trust and cultural understanding as the foundation for sustainable cooperation.',
     },
-    events: {
-      title: 'Where exchange becomes connection.',
-      subtitle:
-        'Our planned formats bring together people and perspectives from business, culture, politics, and society.',
-    },
     network: {
       title: 'Complementing, not competing.',
       subtitle:

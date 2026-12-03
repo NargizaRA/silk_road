@@ -4,7 +4,7 @@ export type PageId = 'home' | 'about' | 'programs' | 'events' | 'network' | 'con
 
 export type SubPageId = Exclude<PageId, 'home'>;
 
-export type HeroSubPageId = Exclude<SubPageId, 'contact'>;
+export type HeroSubPageId = Exclude<SubPageId, 'contact' | 'events'>;
 
 export type EventCategoryId = 'conference' | 'country' | 'networking';
 

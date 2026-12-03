@@ -80,11 +80,6 @@ export const de: SiteDictionary = {
       subtitle:
         'Vier Handlungsfelder, ein gemeinsames Ziel: Vertrauen und kulturelles Verständnis als Grundlage nachhaltiger Zusammenarbeit.',
     },
-    events: {
-      title: 'Wo aus Austausch Verbindung wird.',
-      subtitle:
-        'Unsere geplanten Formate bringen Menschen und Perspektiven aus Wirtschaft, Kultur, Politik und Gesellschaft zusammen.',
-    },
     network: {
       title: 'Ergänzen statt konkurrieren.',
       subtitle:

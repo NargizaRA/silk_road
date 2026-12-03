@@ -14,7 +14,7 @@ export function EventsPage({ onNavigate }: EventsPageProps) {
     <>
       <div className="mb-12 max-w-3xl border-b border-[#c2c3aa] pb-10">
         <p className={eyebrowClass}>{t.events.introEyebrow}</p>
-        <h2 className={`${displayHeadingClass} mt-4`}>{t.events.introTitle}</h2>
+        <h1 className={`${displayHeadingClass} mt-4 md:text-7xl`}>{t.events.introTitle}</h1>
         <p className="mt-5 text-sm leading-7 md:text-base md:leading-8">{t.events.introBody}</p>
       </div>
 

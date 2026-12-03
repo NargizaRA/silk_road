@@ -98,7 +98,9 @@ export default function App() {
           <HomePage onNavigate={navigate} />
         ) : (
           <>
-            {page !== 'contact' && <PageHero page={page} onNavigate={navigate} />}
+            {page !== 'contact' && page !== 'events' && (
+              <PageHero page={page} onNavigate={navigate} />
+            )}
             <section className={`${sectionContainerClass} min-h-96`}>
               {page === 'about' && <AboutPage />}
               {page === 'programs' && <ProgramsPage />}
