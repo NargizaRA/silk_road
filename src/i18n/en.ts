@@ -171,7 +171,7 @@ export const en: SiteDictionary = {
         id: 'internationale-bildungsinitiativen-frauenfoerderung',
         title: 'International Education Initiatives & Women’s Empowerment',
         date: 'Germany · Kyrgyzstan · Azerbaijan · Nepal',
-        status: 'upcoming',
+        status: 'past',
         category: 'conference',
         categoryLabel: 'Education & Conference',
         image: '/images/events-women-initiative.jpg',

@@ -171,7 +171,7 @@ export const ru: SiteDictionary = {
         id: 'internationale-bildungsinitiativen-frauenfoerderung',
         title: 'Международные образовательные инициативы и поддержка женщин',
         date: 'Германия · Кыргызстан · Азербайджан · Непал',
-        status: 'upcoming',
+        status: 'past',
         category: 'conference',
         categoryLabel: 'Образование и конференции',
         image: '/images/events-women-initiative.jpg',

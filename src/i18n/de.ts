@@ -172,7 +172,7 @@ export const de: SiteDictionary = {
         id: 'internationale-bildungsinitiativen-frauenfoerderung',
         title: 'Internationale Bildungsinitiativen und Frauenförderung',
         date: 'Deutschland · Kirgisistan · Aserbaidschan · Nepal',
-        status: 'upcoming',
+        status: 'past',
         category: 'conference',
         categoryLabel: 'Bildung & Konferenz',
         image: '/images/events-women-initiative.jpg',

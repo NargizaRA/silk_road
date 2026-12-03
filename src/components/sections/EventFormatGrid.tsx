@@ -33,12 +33,12 @@ export function EventFormatGrid({ preview = false, onNavigate }: EventFormatGrid
               />
               <span
                 className={`absolute bottom-0 left-0 inline-flex items-center gap-2 px-4 py-3 text-xs font-bold uppercase tracking-wider ${
-                  isPast ? 'bg-[#263D62] text-[#FAF6EC]' : 'bg-[#FAF6EC] text-[#263D62]'
+                  isPast ? 'bg-[#263D62] text-white' : 'bg-white text-[#263D62]'
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`h-2 w-2 rounded-full ${isPast ? 'bg-[#c2c3aa]' : 'bg-[#65734B]'}`}
+                  className={`h-2 w-2 rounded-full ${isPast ? 'bg-white/75' : 'bg-[#263D62]'}`}
                 />
                 {format.date}
               </span>
