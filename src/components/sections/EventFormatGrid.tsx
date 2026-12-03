@@ -13,8 +13,11 @@ export function EventFormatGrid({ preview = false, onNavigate }: EventFormatGrid
   const { t } = useLanguage();
   const visibleFormats = preview ? t.events.formats.slice(0, 3) : t.events.formats;
 
+  const gridCols =
+    preview || visibleFormats.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
+
   return (
-    <div className={`grid gap-10 md:gap-7 ${preview ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+    <div className={`grid gap-10 md:gap-7 ${gridCols}`}>
       {visibleFormats.map((format) => {
         const isPast = format.status === 'past';
         return (
