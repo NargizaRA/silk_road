@@ -332,6 +332,6 @@ export const en: SiteDictionary = {
     imprintText:
       'This is a website preview based on our strategic operating concept. Binding address, authorized representatives, and registry details must be added prior to publication.',
     privacyText:
-      'The preview form stores entries solely locally in this browser under “silk-road-connect-inquiries”. No data is transmitted to a server. Entries can be deleted via your browser site data settings. Google Fonts are loaded from third-party servers. A complete privacy policy is required prior to publication.',
+      'All fonts are self-hosted locally; no data is transmitted to Google Fonts or other third-party servers. The preview form stores entries solely locally in this browser under “silk-road-connect-inquiries”. No data is transmitted to a server. Entries can be deleted via your browser site data settings. A complete privacy policy is required prior to publication.',
   },
 };

@@ -334,6 +334,6 @@ export const de: SiteDictionary = {
     imprintText:
       'Dies ist eine Website-Vorschau auf Grundlage des strategischen Betriebskonzepts. Verbindliche Anschrift, vertretungsberechtigte Personen und Registerangaben müssen vor Veröffentlichung ergänzt werden.',
     privacyText:
-      'Das Vorschauformular speichert Angaben ausschließlich lokal in diesem Browser unter „silk-road-connect-inquiries“. Es erfolgt keine Übermittlung an einen Server. Die Angaben können über die Website-Daten im Browser gelöscht werden. Google Fonts werden beim Aufruf von Drittanbietern geladen. Vor Veröffentlichung ist eine vollständige Datenschutzerklärung erforderlich.',
+      'Alle Schriftarten sind lokal auf diesem Server eingebunden; es werden keine Daten an Google Fonts oder andere Drittanbieter übertragen. Das Vorschauformular speichert Angaben ausschließlich lokal in diesem Browser unter „silk-road-connect-inquiries“. Es erfolgt keine Übermittlung an einen Server. Die Angaben können über die Website-Daten im Browser gelöscht werden. Vor Veröffentlichung ist eine vollständige Datenschutzerklärung erforderlich.',
   },
 };
