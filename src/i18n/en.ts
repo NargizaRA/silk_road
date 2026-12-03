@@ -138,6 +138,10 @@ export const en: SiteDictionary = {
     ],
   },
   events: {
+    introEyebrow: 'Selected Projects of Our Founding Members',
+    introTitle: 'Experience that connects.',
+    introBody:
+      'International cultural events, educational initiatives, and civic engagement have shaped the work of our founding members. Even before the association was founded, they initiated, conceived, organized, and financially supported projects. Within the association, these experiences, skills, and international networks come together. The following projects offer an insight into their commitment so far.',
     categories: {
       conference: 'Conference',
       country: 'Country Focus',

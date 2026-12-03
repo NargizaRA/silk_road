@@ -139,6 +139,10 @@ export const de: SiteDictionary = {
     ],
   },
   events: {
+    introEyebrow: 'Ausgewählte Projekte unserer Gründungsmitglieder',
+    introTitle: 'Erfahrung, die verbindet.',
+    introBody:
+      'Internationale Kulturveranstaltungen, Bildungsinitiativen und gesellschaftliches Engagement prägen die bisherige Tätigkeit unserer Gründungsmitglieder. Bereits vor der Vereinsgründung haben sie Projekte initiiert, konzipiert, organisiert und finanziell gefördert. Im Verein werden diese Erfahrungen, Kompetenzen und internationalen Netzwerke zusammengeführt. Die folgenden Projekte geben einen Einblick in ihr bisheriges Engagement.',
     categories: {
       conference: 'Konferenz',
       country: 'Länderfokus',

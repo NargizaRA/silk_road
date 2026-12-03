@@ -65,6 +65,9 @@ export interface SiteDictionary {
     fields: ProgramField[];
   };
   events: {
+    introEyebrow: string;
+    introTitle: string;
+    introBody: string;
     categories: Record<EventCategoryId, string>;
     registerInterestCta: string;
     topicPrefix: string;
