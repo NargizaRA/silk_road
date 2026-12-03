@@ -14,6 +14,24 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- Static form schema for Netlify Forms detection during build -->
+    <form name="silk-road-contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="mode" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="organization" />
+      <input type="text" name="topic" />
+      <input type="text" name="membershipType" />
+      <input type="text" name="donationAmountEur" />
+      <input type="text" name="donationReference" />
+      <input type="text" name="street" />
+      <input type="text" name="postalCode" />
+      <input type="text" name="city" />
+      <textarea name="message"></textarea>
+    </form>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

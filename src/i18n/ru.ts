@@ -258,8 +258,7 @@ export const ru: SiteDictionary = {
     donateButtonSublabel: 'Пожертвование на проекты',
     receiptEmailNote:
       'После зачисления перевода с указанным кодом мы отправим официальную PDF-квитанцию на ваш email.',
-    previewNotice:
-      'Предпросмотр: данные сохраняются только локально в браузере и не отправляются на сервер.',
+    previewNotice: 'Ваше обращение передаётся по защищённому соединению и обрабатывается конфиденциально.',
     formTitle: 'Написать сообщение',
     memberFormTitle: 'Заявка на членство',
     memberTypeLabel: 'Формат участия',
@@ -268,7 +267,7 @@ export const ru: SiteDictionary = {
       corporate: 'Компания',
     },
     memberTopic: 'Заявка на членство',
-    memberSubmitCta: 'Оставить заявку на участие',
+    memberSubmitCta: 'Отправить заявку на участие',
     donateFormTitle: 'Пожертвование и поддержка',
     donateAmountLabel: 'Сумма поддержки',
     donateCustomLabel: 'Другая сумма',
@@ -292,13 +291,15 @@ export const ru: SiteDictionary = {
     postalCodeLabel: 'Индекс (PLZ)',
     cityLabel: 'Город',
     donateStatusHint: 'Обязательно укажите этот код в назначении платежа (Verwendungszweck):',
-    statusSavedTitle: 'Сохранено локально.',
-    statusFallbackTitle: 'Предпросмотр завершён.',
-    statusSavedBody: 'Ваши данные сохранены в этом браузере.',
-    statusFallbackBody: 'Ваш браузер ограничил локальное сохранение данных.',
-    statusDisclaimer:
-      'Сообщение не было отправлено на сервер. Сохранение заявки не является регистрацией или вступлением в организацию.',
-    submitAnotherCta: 'Заполнить ещё раз',
+    statusSavedTitle: 'Спасибо за ваше обращение.',
+    statusFallbackTitle: 'Сохранено локально (режим разработки).',
+    statusSavedBody: 'Ваша заявка успешно отправлена.',
+    statusFallbackBody:
+      'В локальном режиме заявка сохранена в браузере. На опубликованном сайте на Netlify она доставляется напрямую.',
+    statusDisclaimer: 'Мы свяжемся с вами в ближайшее время.',
+    sendingLabel: 'Отправка…',
+    submitError: 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.',
+    submitAnotherCta: 'Отправить ещё одно обращение',
     fields: {
       name: 'Ваше имя',
       email: 'Электронная почта',
@@ -306,9 +307,9 @@ export const ru: SiteDictionary = {
       topic: 'Тема',
       message: 'Ваше сообщение',
       consent:
-        'Я согласен(на) на локальное сохранение моих данных в этом браузере в рамках предпросмотра.',
+        'Я согласен(на) на обработку моих данных для рассмотрения обращения в соответствии с политикой конфиденциальности.',
     },
-    submitCta: 'Сохранить локально',
+    submitCta: 'Отправить сообщение',
   },
   ctaBanner: {
     eyebrow: 'Connecting Cultures. Enabling Partnerships.',

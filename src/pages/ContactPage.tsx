@@ -19,6 +19,7 @@ interface ContactPageProps {
 type ContactMode = 'general' | 'member' | 'donate';
 type MemberTypeKey = 'individual' | 'corporate';
 
+const NETLIFY_FORM_NAME = 'silk-road-contact';
 const DONATION_PRESETS = ['25', '50', '100'] as const;
 
 export function ContactPage({ initialTopic }: ContactPageProps) {
@@ -35,12 +36,15 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
   const [donationReference, setDonationReference] = useState<string>(() =>
     generateDonationReference(),
   );
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [savedLocally, setSavedLocally] = useState(false);
+  const [sentToNetlify, setSentToNetlify] = useState(false);
 
   useEffect(() => {
     setMode('general');
     setSubmitted(false);
+    setSubmitError('');
   }, [initialTopic]);
 
   useEffect(() => {
@@ -78,6 +82,7 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
   function selectMode(nextMode: ContactMode, scrollToForm = false) {
     setMode(nextMode);
     setSubmitted(false);
+    setSubmitError('');
 
     if (nextMode === 'donate') {
       setDonationReference(generateDonationReference());
@@ -128,10 +133,13 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
         ? t.contact.donateSubmitCta
         : t.contact.submitCta;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmitting(true);
+    setSubmitError('');
+
     const formData = Object.fromEntries(new FormData(event.currentTarget));
-    const ok = appendStoredInquiry({
+    const entry = {
       mode,
       name: String(formData.name ?? ''),
       email: String(formData.email ?? ''),
@@ -150,9 +158,56 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
           }
         : {}),
       createdAt: new Date().toISOString(),
-    });
-    setSavedLocally(ok);
-    setSubmitted(true);
+    };
+
+    const encodedBody = new URLSearchParams({
+      'form-name': NETLIFY_FORM_NAME,
+      'bot-field': String(formData['bot-field'] ?? ''),
+      mode: entry.mode,
+      name: entry.name,
+      email: entry.email,
+      organization: entry.organization ?? '',
+      topic: entry.topic ?? '',
+      membershipType: entry.membershipType ?? '',
+      donationAmountEur:
+        entry.donationAmountEur !== undefined ? String(entry.donationAmountEur) : '',
+      donationReference: entry.donationReference ?? '',
+      street: entry.street ?? '',
+      postalCode: entry.postalCode ?? '',
+      city: entry.city ?? '',
+      message: entry.message ?? '',
+    }).toString();
+
+    const isLocalhost =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+    if (isLocalhost) {
+      appendStoredInquiry(entry);
+      setSentToNetlify(false);
+      setSubmitted(true);
+      setSubmitting(false);
+      return;
+    }
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodedBody,
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      appendStoredInquiry(entry);
+      setSentToNetlify(true);
+      setSubmitted(true);
+    } catch {
+      setSubmitError(t.contact.submitError);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -220,17 +275,32 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
         </div>
       </div>
 
-      <form ref={formRef} onSubmit={handleSubmit} className="min-w-0 bg-[#eeeedd] p-6 md:p-9">
+      <form
+        ref={formRef}
+        name={NETLIFY_FORM_NAME}
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        onSubmit={handleSubmit}
+        className="min-w-0 bg-[#eeeedd] p-6 md:p-9"
+      >
+        <input type="hidden" name="form-name" value={NETLIFY_FORM_NAME} />
+        <p className="hidden" aria-hidden="true">
+          <label>
+            Don’t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+          </label>
+        </p>
+
         <h2 className="font-serif text-3xl">{currentFormTitle}</h2>
 
         {submitted ? (
           <div role="status" className="mt-6 space-y-5">
             <div className="border-l-2 border-[#65734B] py-2 pl-5">
               <h3 className="font-serif text-2xl">
-                {savedLocally ? t.contact.statusSavedTitle : t.contact.statusFallbackTitle}
+                {sentToNetlify ? t.contact.statusSavedTitle : t.contact.statusFallbackTitle}
               </h3>
               <p className="mt-3 text-sm leading-7">
-                {savedLocally ? t.contact.statusSavedBody : t.contact.statusFallbackBody}{' '}
+                {sentToNetlify ? t.contact.statusSavedBody : t.contact.statusFallbackBody}{' '}
                 {t.contact.statusDisclaimer}
               </p>
               {mode === 'donate' && (
@@ -356,7 +426,8 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
                       className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#65734B] underline underline-offset-4 transition hover:text-[#263D62]"
                     >
                       <span>
-                        {t.contact.simplifiedReceiptCta} (≤ {donationConfig.simplifiedReceiptLimitEur} €)
+                        {t.contact.simplifiedReceiptCta} (≤{' '}
+                        {donationConfig.simplifiedReceiptLimitEur} €)
                       </span>
                       <ArrowIcon className="text-sm" />
                     </button>
@@ -495,8 +566,19 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
                   {t.contact.fields.consent}
                 </label>
 
-                <button type="submit" className={`${primaryButtonClass} w-full`}>
-                  {currentSubmitCta} <ArrowIcon />
+                {submitError && (
+                  <p role="alert" className="text-xs font-semibold text-red-700">
+                    {submitError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className={`${primaryButtonClass} w-full disabled:opacity-60`}
+                >
+                  {submitting ? t.contact.sendingLabel : currentSubmitCta}{' '}
+                  {!submitting && <ArrowIcon />}
                 </button>
 
                 <p className="text-xs leading-5 text-[#263D62]/65">{t.contact.previewNotice}</p>

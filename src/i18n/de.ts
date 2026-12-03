@@ -260,7 +260,7 @@ export const de: SiteDictionary = {
     receiptEmailNote:
       'Nach Zahlungseingang mit dem obigen Verwendungszweck senden wir Ihre offizielle Spendenquittung per E-Mail.',
     previewNotice:
-      'Vorschau: Angaben werden nur lokal im Browser gespeichert und nicht versendet.',
+      'Ihre Anfrage wird verschlüsselt über unsere Website übermittelt und vertraulich bearbeitet.',
     formTitle: 'Nachricht schreiben',
     memberFormTitle: 'Mitgliedschaft anfragen',
     memberTypeLabel: 'Gewünschte Mitgliedschaft',
@@ -269,7 +269,7 @@ export const de: SiteDictionary = {
       corporate: 'Unternehmen',
     },
     memberTopic: 'Mitgliedschaft anfragen',
-    memberSubmitCta: 'Mitgliedschaft unverbindlich vormerken',
+    memberSubmitCta: 'Mitgliedschaft anfragen',
     donateFormTitle: 'Spende & Förderung',
     donateAmountLabel: 'Gewünschter Förderbetrag',
     donateCustomLabel: 'Individuell',
@@ -278,7 +278,7 @@ export const de: SiteDictionary = {
     donateReceiptAutoNote:
       'Ab 300 € ist für das Finanzamt eine offizielle Zuwendungsbestätigung erforderlich. Bitte geben Sie unten Ihre Anschrift an.',
     donateTopic: 'Spende & Förderung',
-    donateSubmitCta: 'Spendenquittung vormerken',
+    donateSubmitCta: 'Spendenquittung anfordern',
     transferBoxTitle: 'Direktüberweisung / GiroCode',
     transferRecipientLabel: 'Empfänger',
     transferReferenceLabel: 'Verwendungszweck',
@@ -293,13 +293,15 @@ export const de: SiteDictionary = {
     postalCodeLabel: 'PLZ',
     cityLabel: 'Ort',
     donateStatusHint: 'Bitte verwenden Sie bei Ihrer Überweisung unbedingt den Verwendungszweck:',
-    statusSavedTitle: 'Lokal vorgemerkt.',
-    statusFallbackTitle: 'Vorschau abgeschlossen.',
-    statusSavedBody: 'Ihre Angaben wurden in diesem Browser gespeichert.',
-    statusFallbackBody: 'Ihr Browser hat die lokale Speicherung nicht zugelassen.',
-    statusDisclaimer:
-      'Es wurde keine Nachricht versendet. Die Vormerkung ist keine Anmeldung oder Mitgliedschaft.',
-    submitAnotherCta: 'Weitere Angaben erfassen',
+    statusSavedTitle: 'Vielen Dank für Ihre Anfrage.',
+    statusFallbackTitle: 'Lokal vorgemerkt (Entwicklungsmodus).',
+    statusSavedBody: 'Ihre Nachricht wurde erfolgreich übermittelt.',
+    statusFallbackBody:
+      'Im lokalen Testmodus wurde Ihre Eingabe im Browser gespeichert. Auf der veröffentlichten Netlify-Website wird sie direkt zugestellt.',
+    statusDisclaimer: 'Wir melden uns schnellstmöglich bei Ihnen zurück.',
+    sendingLabel: 'Wird gesendet…',
+    submitError: 'Senden fehlgeschlagen. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+    submitAnotherCta: 'Weitere Anfrage senden',
     fields: {
       name: 'Ihr Name',
       email: 'E-Mail-Adresse',
@@ -307,9 +309,9 @@ export const de: SiteDictionary = {
       topic: 'Thema',
       message: 'Ihre Nachricht',
       consent:
-        'Ich stimme der lokalen Speicherung meiner Angaben in diesem Browser für die Vorschau zu.',
+        'Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage gemäß Datenschutzerklärung zu.',
     },
-    submitCta: 'Lokal vormerken',
+    submitCta: 'Nachricht senden',
   },
   ctaBanner: {
     eyebrow: 'Connecting Cultures. Enabling Partnerships.',

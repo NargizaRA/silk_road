@@ -136,6 +136,8 @@ export interface SiteDictionary {
     statusSavedBody: string;
     statusFallbackBody: string;
     statusDisclaimer: string;
+    sendingLabel: string;
+    submitError: string;
     submitAnotherCta: string;
     fields: {
       name: string;

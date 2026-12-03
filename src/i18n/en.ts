@@ -258,8 +258,7 @@ export const en: SiteDictionary = {
     donateButtonSublabel: 'Support projects & exchange',
     receiptEmailNote:
       'Once your transfer arrives with the reference above, we will email your official donation receipt.',
-    previewNotice:
-      'Preview: Entries are stored locally in your browser only and are not transmitted.',
+    previewNotice: 'Your inquiry is transmitted securely and handled confidentially.',
     formTitle: 'Write a Message',
     memberFormTitle: 'Request Membership',
     memberTypeLabel: 'Preferred membership type',
@@ -268,7 +267,7 @@ export const en: SiteDictionary = {
       corporate: 'Company',
     },
     memberTopic: 'Membership Inquiry',
-    memberSubmitCta: 'Register membership interest',
+    memberSubmitCta: 'Request membership',
     donateFormTitle: 'Donation & Support',
     donateAmountLabel: 'Preferred contribution',
     donateCustomLabel: 'Custom',
@@ -292,22 +291,25 @@ export const en: SiteDictionary = {
     postalCodeLabel: 'Postal code',
     cityLabel: 'City',
     donateStatusHint: 'Please include this payment reference in your bank transfer:',
-    statusSavedTitle: 'Saved locally.',
-    statusFallbackTitle: 'Preview complete.',
-    statusSavedBody: 'Your entries have been saved in this browser.',
-    statusFallbackBody: 'Your browser did not allow local storage.',
-    statusDisclaimer:
-      'No message was sent. Saving an inquiry is not an event registration or membership.',
-    submitAnotherCta: 'Submit another entry',
+    statusSavedTitle: 'Thank you for your inquiry.',
+    statusFallbackTitle: 'Saved locally (development mode).',
+    statusSavedBody: 'Your message has been sent successfully.',
+    statusFallbackBody:
+      'In local development mode your entry was saved in this browser. On the live Netlify site it is delivered directly.',
+    statusDisclaimer: 'We will get back to you as soon as possible.',
+    sendingLabel: 'Sending…',
+    submitError: 'Submission failed. Please check your connection and try again.',
+    submitAnotherCta: 'Send another inquiry',
     fields: {
       name: 'Your Name',
       email: 'Email Address',
       organization: 'Organization (optional)',
       topic: 'Topic',
       message: 'Your Message',
-      consent: 'I consent to storing my entries locally in this browser for preview purposes.',
+      consent:
+        'I consent to the processing of my data to handle my inquiry in accordance with the privacy policy.',
     },
-    submitCta: 'Save locally',
+    submitCta: 'Send message',
   },
   ctaBanner: {
     eyebrow: 'Connecting Cultures. Enabling Partnerships.',
