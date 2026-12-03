@@ -163,8 +163,8 @@ export const en: SiteDictionary = {
         status: 'past',
         category: 'country',
         categoryLabel: 'Culture & Nature',
-        image: '/images/kyrgyz-landscape.png',
-        alt: 'Mountain landscape of the Ala-Too range in Kyrgyzstan',
+        image: '/images/hero/silk-road-03.jpg',
+        alt: 'Festive cultural evening Ala-Too – Symphony of the Mountains in Berlin',
         text: 'The cultural evening linked Kyrgyzstan’s cultural heritage with the international commitment to protecting mountain ecosystems, highlighting the ecological importance of mountain regions.',
       },
       {

@@ -164,8 +164,8 @@ export const de: SiteDictionary = {
         status: 'past',
         category: 'country',
         categoryLabel: 'Kultur & Natur',
-        image: '/images/kyrgyz-landscape.png',
-        alt: 'Berglandschaft des Ala-Too in Kirgisistan',
+        image: '/images/hero/silk-road-03.jpg',
+        alt: 'Festlicher Kulturabend Ala-Too – Symphonie der Berge in Berlin',
         text: 'Der Kulturabend verband das kulturelle Erbe Kirgisistans mit dem internationalen Anliegen des Schutzes von Bergökosystemen und rückte die ökologische Bedeutung der Bergregionen in den Mittelpunkt.',
       },
       {

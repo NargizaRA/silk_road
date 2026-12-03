@@ -8,12 +8,16 @@ import type { SiteDictionary } from '@/i18n/types';
 import type { CmsContent, DonationSettings, SocialLinkItem } from '@/types/cms';
 import type { Language } from '@/types/navigation';
 
-const CMS_STORAGE_KEY = 'silk-road-cms-content-v3';
-const LEGACY_CMS_STORAGE_KEYS = ['silk-road-cms-content-v1', 'silk-road-cms-content-v2'];
+const CMS_STORAGE_KEY = 'silk-road-cms-content-v4';
+const LEGACY_CMS_STORAGE_KEYS = [
+  'silk-road-cms-content-v1',
+  'silk-road-cms-content-v2',
+  'silk-road-cms-content-v3',
+];
 
 export function createDefaultCmsContent(): CmsContent {
   return structuredClone({
-    version: 3,
+    version: 4,
     updatedAt: new Date().toISOString(),
     translations: { de, en, ru },
     donationConfig: { ...DONATION_CONFIG },
@@ -47,7 +51,7 @@ function loadLocalOverride(): Partial<CmsContent> | null {
     const raw = localStorage.getItem(CMS_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<CmsContent>;
-    if (parsed.version !== 3) {
+    if (parsed.version !== 4) {
       localStorage.removeItem(CMS_STORAGE_KEY);
       return null;
     }
